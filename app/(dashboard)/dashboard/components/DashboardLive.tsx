@@ -28,6 +28,9 @@ import {
 import { isOutsideOpenHours, openHoursLabel, countNeedsAction } from "@/lib/shell";
 import type { MerchantMenu } from "@/types/menu";
 import type { MerchantOrder } from "@/types/order";
+import type { VerificationStatus } from "@/types/admin";
+import { countDoneSteps, requiredStepsDone, setupSteps } from "@/lib/onboarding";
+import { useOnboarding } from "@/app/components/onboarding/OnboardingProvider";
 import { KpiRow } from "./KpiRow";
 import { SetupChecklist } from "./SetupChecklist";
 import { SyncBanner } from "./SyncBanner";
@@ -54,6 +57,10 @@ export type DashboardData = {
   hasPickupPoints: boolean;
   /** Waktu server saat data dirender (ms); dasar "Diperbarui N detik lalu" dan "data terakhir HH.MM". */
   loadedAt: number;
+  /** Status pemeriksaan admin dari sesi; null atau kosong = tidak diketahui. */
+  verification?: VerificationStatus | null;
+  /** Rekening pencairan sudah diisi; null atau kosong = data pencairan gagal dimuat. */
+  hasBankAccount?: boolean | null;
 };
 
 /**
@@ -87,6 +94,8 @@ function DashboardContent({
   hasPickupPoints,
   loadedAt,
   loadFailed,
+  verification = null,
+  hasBankAccount = null,
 }: DashboardData & { loadFailed: boolean }) {
   // 1. Data live (polling), status dapur bersama, dan jam lokal yang berdetak tiap detik.
   const {
@@ -160,6 +169,27 @@ function DashboardContent({
   // supaya angkanya sama dengan kartu.
   const effectiveOrders = applyHoldExpiry(applyOptimisticActions(orders, optimisticActions), serverNow);
   const summary = summarizeToday(effectiveOrders, menus, serverNow);
+
+  // 8. Kartu "Siapkan toko" dan dialog sambutan. Sambutan terbuka sendiri sekali, hanya bila langkah wajib belum
+  // selesai, supaya penjual lama tidak mendapat dialog baru. Kartu yang semua langkahnya selesai tetap tampil sebagai
+  // "Toko siap" sampai ditutup, tetapi hanya bagi penjual yang pernah melihat sambutan (penjual baru).
+  const steps = setupSteps({
+    verification,
+    hasPickupPoints,
+    hasMenus: menus.length > 0,
+    hasBankAccount,
+    storeOpen: isOpen,
+  });
+  const onboarding = useOnboarding();
+  const requiredDone = requiredStepsDone(steps);
+  const welcomeOpened = useRef(false);
+  useEffect(() => {
+    if (!onboarding?.state || onboarding.state.welcomeSeen || requiredDone || welcomeOpened.current) return;
+    welcomeOpened.current = true;
+    onboarding.openWelcome();
+  }, [onboarding, requiredDone]);
+  const allStepsDone = countDoneSteps(steps) === steps.length;
+  const showChecklist = !allStepsDone || (!!onboarding?.state?.welcomeSeen && !onboarding.state.checklistClosed);
 
   /** Memindahkan fokus ke isian kuota satu menu, atau ke panel kuota bila menu tidak disebut. */
   function focusQuota(menuId?: number) {
@@ -248,13 +278,13 @@ function DashboardContent({
             {`Di luar jam buka (${openHoursLabel(openTime, closeTime)}), pembeli belum bisa memesan sampai ${openTime.replace(":", ".")}`}
           </Banner>
         )}
-        {(!hasPickupPoints || menus.length === 0) && (
+        {showChecklist && (
           <SetupChecklist
-            hasPickupPoints={hasPickupPoints}
-            hasMenus={menus.length > 0}
-            storeOpen={isOpen}
+            steps={steps}
+            verification={verification}
             opening={storeOpenPending}
             onOpenStore={() => changeStoreOpen(true)}
+            onClose={onboarding ? () => onboarding.update((state) => ({ ...state, checklistClosed: true })) : undefined}
           />
         )}
         <KpiRow summary={summary} />

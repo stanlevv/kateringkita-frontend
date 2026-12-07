@@ -74,8 +74,10 @@ export default async function ReportsPage({
   return (
     <PageHeader title="Laporan" description="Omzet, modal bahan, dan laba bersih toko Anda.">
       <div className="flex flex-col gap-6">
-        {rangePicker}
-        <ReportKpis summary={summary.data} />
+        <div data-tour="report-range">{rangePicker}</div>
+        <div data-tour="report-kpis">
+          <ReportKpis summary={summary.data} />
+        </div>
         <HourlyChart points={hourly && "data" in hourly ? hourly.data : groupByHour(allTransactions)} days={dayCount} />
         <TransactionTable
           rows={rows}

@@ -113,6 +113,7 @@ export function TransactionTable({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-ink">Buku transaksi</h2>
         <Button
+          data-tour="report-csv"
           variant="secondary"
           onClick={downloadCsv}
           disabled={total === 0}

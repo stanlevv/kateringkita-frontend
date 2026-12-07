@@ -418,7 +418,14 @@ export function MenuForm({
           </FormSection>
 
           <div className="flex justify-end">
-            <Button type="submit" size="lg" loading={saving} loadingText="Menyimpan…" disabled={uploading}>
+            <Button
+              data-tour="save-menu"
+              type="submit"
+              size="lg"
+              loading={saving}
+              loadingText="Menyimpan…"
+              disabled={uploading}
+            >
               Simpan menu
             </Button>
           </div>

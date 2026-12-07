@@ -1,14 +1,16 @@
-// Komponen AccountMenu: tombol nama pengguna di header yang membuka tautan Pengaturan akun dan tombol Keluar.
+// Komponen AccountMenu: tombol nama pengguna di header yang membuka tautan Pengaturan akun, tombol Panduan (khusus
+// penjual), dan tombol Keluar.
 // Dipakai Header.
 // "use client": komponen ini berjalan di peramban (client component) karena memakai state atau event.
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, LogOut, UserCog } from "lucide-react";
+import { ChevronDown, CircleHelp, LogOut, UserCog } from "lucide-react";
 import { logout } from "@/app/actions/auth";
 import { cx, focusRing } from "@/app/components/ui/cx";
 import { initials } from "@/lib/shell";
+import { useOnboarding } from "@/app/components/onboarding/OnboardingProvider";
 
 // Gaya tiap baris di panel menu.
 const itemClass = cx(
@@ -38,6 +40,8 @@ export function AccountMenu({
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  // Panduan hanya ada di panel penjual; di panel admin nilainya null dan tombolnya tidak tampil.
+  const onboarding = useOnboarding();
 
   // 2. Selama terbuka, klik/sentuh di luar wadah menutup panel.
   useEffect(() => {
@@ -93,6 +97,19 @@ export function AccountMenu({
             <UserCog aria-hidden className="size-4" />
             Pengaturan akun
           </Link>
+          {onboarding && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onboarding.start();
+              }}
+              className={itemClass}
+            >
+              <CircleHelp aria-hidden className="size-4" />
+              Panduan
+            </button>
+          )}
           <hr className="my-1 border-line" />
           <form action={logout}>
             <button type="submit" className={cx(itemClass, "text-danger")}>

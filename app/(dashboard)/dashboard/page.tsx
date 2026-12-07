@@ -1,10 +1,13 @@
 // Halaman /dashboard: antrean pesanan, kuota hari ini, KPI, dan menu terlaris penjual.
-// Server component: mengambil antrean pesanan (getQueue), daftar menu (getMenus), dan profil toko (getProfile) di
-// server, lalu menyerahkannya ke DashboardLive (client component) yang memperbaruinya sendiri lewat polling.
+// Server component: mengambil antrean pesanan (getQueue), daftar menu (getMenus), profil toko (getProfile), dan data
+// pencairan (getMyPayouts, untuk langkah rekening di kartu "Siapkan toko") di server, lalu menyerahkannya ke
+// DashboardLive (client component) yang memperbaruinya sendiri lewat polling.
 import { DashboardLive } from "@/app/(dashboard)/dashboard/components/DashboardLive";
 import { getMenus } from "@/services/menu.service";
 import { getQueue } from "@/services/order.service";
 import { getProfile } from "@/services/profile.service";
+import { getMyPayouts } from "@/services/payout.service";
+import { parseVerificationStatus } from "@/lib/onboarding";
 import { requireMerchant } from "@/services/auth.service";
 
 /**
@@ -13,9 +16,15 @@ import { requireMerchant } from "@/services/auth.service";
  * @returns DashboardLive dengan data awal, atau dengan `data={null}` dan `loadFailed` bila ada yang gagal
  */
 export default async function DashboardPage() {
-  // 1. Pastikan penjual sudah masuk, lalu ambil antrean, menu, dan profil sekaligus.
-  await requireMerchant();
-  const [orders, menus, profile] = await Promise.all([getQueue(), getMenus(), getProfile()]);
+  // 1. Pastikan penjual sudah masuk, lalu ambil antrean, menu, profil, dan pencairan sekaligus. Pencairan yang gagal
+  // tidak menggagalkan dashboard: langkah rekening cukup ditandai "Belum bisa dicek".
+  const { merchant } = await requireMerchant();
+  const [orders, menus, profile, payouts] = await Promise.all([
+    getQueue(),
+    getMenus(),
+    getProfile(),
+    getMyPayouts().catch(() => null),
+  ]);
   // 2. Salah satu gagal: serahkan ke DashboardLive sebagai galat.
   if ("error" in orders || "error" in menus || "error" in profile) {
     return <DashboardLive data={null} loadFailed />;
@@ -33,6 +42,8 @@ export default async function DashboardPage() {
         menus: menus.data,
         hasPickupPoints: profile.data.pickup_point_ids.length > 0,
         loadedAt,
+        verification: parseVerificationStatus(merchant?.verification_status),
+        hasBankAccount: payouts && "data" in payouts ? Boolean(payouts.data.account) : null,
       }}
     />
   );

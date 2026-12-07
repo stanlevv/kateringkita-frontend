@@ -65,7 +65,7 @@ export function StoreStatusToggle({ rail = false }: { rail?: boolean }) {
   const openForCustomers = isOpen && !outsideOpenHours;
 
   return (
-    <div className={cx("flex flex-col gap-1", rail && "items-center sb-lebar:items-stretch")}>
+    <div data-tour="store-status" className={cx("flex flex-col gap-1", rail && "items-center sb-lebar:items-stretch")}>
       <div className="flex items-center justify-between gap-2">
         <div className={cx(rail && "hidden sb-lebar:block")}>
           <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Status dapur</p>

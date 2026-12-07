@@ -252,6 +252,7 @@ admin setuju/tolak atas banner (`review("ditolak")` di `BannerAdmin`).
 | mundur (setelah galat)   | backoff                 |
 | muat ulang berkala       | periodicRefresh         |
 | optimistis               | optimistic              |
+| panduan (penjual baru)   | onboarding              |
 | panel bawah (HP)         | sheet                   |
 | pemicu                   | trigger                 |
 | pesan (layar teks)       | message                 |
@@ -259,6 +260,7 @@ admin setuju/tolak atas banner (`review("ditolak")` di `BannerAdmin`).
 | ponsel                   | mobile                  |
 | putus (koneksi)          | disconnected            |
 | rangka halaman           | pageFrame               |
+| sambutan (dialog)        | welcome                 |
 | ringkasan galat          | errorSummary            |
 | sakelar                  | toggle                  |
 | sedang jeda              | coolingDown             |
@@ -268,12 +270,14 @@ admin setuju/tolak atas banner (`review("ditolak")` di `BannerAdmin`).
 | seri (grafik)            | series                  |
 | sibuk                    | busy                    |
 | sumbu                    | axis / axisTicks        |
+| tahap siapkan toko       | setupStep               |
 | tahap, langkah           | step                    |
 | tampilan (status)        | view                    |
 | tanpa sesi               | noSession               |
 | terbaru                  | latest                  |
 | tersaring                | filtered                |
 | tujuan (tautan)          | target / href           |
+| tur sorotan              | tour                    |
 | ubin                     | tile                    |
 | wadah                    | container               |
 | waktu lengkap / relatif  | fullTime / relativeTime |
