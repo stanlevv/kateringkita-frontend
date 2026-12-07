@@ -96,6 +96,19 @@ describe("landing", () => {
     ]);
   });
 
+  it("merek: alias ejaan di Organization dan WebSite, sameAs ke profil resmi, ejaan domain tampil di footer", async () => {
+    getSession.mockResolvedValue(null);
+    const { container } = render(await Home());
+    expect(container.textContent).toContain("KateringKita (ketringkita) adalah bagian dari ekosistem Edufin.");
+    const jsonLd = JSON.parse(container.querySelector('script[type="application/ld+json"]')!.textContent!);
+    const node = (type: string) => jsonLd["@graph"].find((n: { "@type": string }) => n["@type"] === type);
+    for (const type of ["Organization", "WebSite"]) expect(node(type).alternateName).toContain("KetringKita");
+    expect(node("Organization").sameAs).toEqual([
+      "https://maps.google.com/?cid=14636240075037279303",
+      "https://www.instagram.com/ketringkita.edufin.app/",
+    ]);
+  });
+
   it("footer menautkan ke daftar katering /toko", async () => {
     getSession.mockResolvedValue(null);
     render(await Home());

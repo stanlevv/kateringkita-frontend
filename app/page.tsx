@@ -23,7 +23,7 @@ import { OrderFlow } from "@/app/components/landing/OrderFlow";
 import { PrinterDemo } from "@/app/components/landing/PrinterDemo";
 import { Brand } from "@/app/components/shell/Brand";
 import { LinkButton } from "@/app/components/ui/LinkButton";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_NAME, SITE_SAME_AS, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 /** Metadata SEO halaman ini: alamat kanonik dan pratinjau tautan (Open Graph). */
 export const metadata: Metadata = {
@@ -169,13 +169,16 @@ const JSON_LD = {
       ],
       "@id": ORGANIZATION_ID,
       name: SITE_NAME,
+      alternateName: SITE_ALT_NAMES,
       url: SITE_URL,
+      sameAs: SITE_SAME_AS,
       logo: `${SITE_URL}/apple-icon.png`,
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#situs`,
       name: SITE_NAME,
+      alternateName: SITE_ALT_NAMES,
       url: SITE_URL,
       inLanguage: "id-ID",
       publisher: { "@id": ORGANIZATION_ID },
@@ -458,6 +461,9 @@ export default async function Home() {
             <p className="mt-4 max-w-xs text-sm text-ink-muted">
               Layanan pre-order katering untuk dapur di sekitar Universitas Brawijaya, Malang. Mahasiswa memesan lewat
               aplikasi, penjual mengelolanya di sini.
+            </p>
+            <p className="mt-2 max-w-xs text-xs text-ink-muted">
+              KateringKita (ketringkita) adalah bagian dari ekosistem Edufin.
             </p>
           </div>
           <nav aria-label="Produk">
