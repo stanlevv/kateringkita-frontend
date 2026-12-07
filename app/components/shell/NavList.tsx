@@ -2,9 +2,12 @@
 // "use client": komponen ini berjalan di peramban (client component) karena memakai state atau event.
 "use client";
 
+import { useId } from "react";
 import Link from "next/link";
+import { LayoutGroup, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { cx, focusRing } from "@/app/components/ui/cx";
+import { MotionProvider } from "@/app/components/ui/MotionProvider";
 import { canAccessPage } from "@/lib/admin-level";
 import type { AdminQueues } from "@/types/admin";
 import { MERCHANT_NAV, ADMIN_NAV } from "./nav";
@@ -64,6 +67,7 @@ export function NavList({
       })).filter((group) => group.items.length > 0)
     : MERCHANT_NAV;
   const path = usePathname();
+  const groupId = useId();
   const labelClass = rail ? "hidden sb-lebar:inline" : "";
   const badgeCounts = {
     actions: badge,
@@ -76,64 +80,76 @@ export function NavList({
     payouts: (queues?.payouts_pending ?? 0) + (queues?.refunds_pending ?? 0),
   };
   return (
-    <nav aria-label="Menu utama" className="flex flex-col gap-4">
-      {nav.map((group) => (
-        <div key={group.title}>
-          {/* Judul kosong tidak dirender: heading kosong mengganggu pembaca layar. */}
-          {group.title && (
-            <h2
-              className={cx(
-                "px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted",
-                rail && "hidden sb-lebar:block",
+    <MotionProvider>
+      {/* Satu grup per daftar: sorotan di sidebar dan di drawer tidak saling melompat. */}
+      <LayoutGroup id={groupId}>
+        <nav aria-label="Menu utama" className="flex flex-col gap-4">
+          {nav.map((group) => (
+            <div key={group.title}>
+              {/* Judul kosong tidak dirender: heading kosong mengganggu pembaca layar. */}
+              {group.title && (
+                <h2
+                  className={cx(
+                    "px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted",
+                    rail && "hidden sb-lebar:block",
+                  )}
+                >
+                  {group.title}
+                </h2>
               )}
-            >
-              {group.title}
-            </h2>
-          )}
-          {rail && <hr className="mx-3 border-line sb-lebar:hidden" />}
-          <ul className="flex flex-col gap-1">
-            {group.items.map(({ href, label, icon: Icon, badge: badgeKind, exact }) => {
-              const active = path === href || (!exact && path.startsWith(`${href}/`));
-              const badgeKey = badgeKind === true ? "actions" : badgeKind || undefined;
-              const count = badgeKey ? (badgeCounts[badgeKey] ?? 0) : 0;
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={onNavigate}
-                    title={label}
-                    aria-current={active ? "page" : undefined}
-                    className={cx(
-                      "relative flex min-h-11 items-center gap-3 rounded-md border-l-4 px-3 text-sm",
-                      rail && "justify-center sb-lebar:justify-start",
-                      active
-                        ? "border-accent bg-primary-soft font-semibold text-primary"
-                        : "border-transparent text-ink hover:bg-subtle",
-                      focusRing,
-                    )}
-                  >
-                    <Icon aria-hidden className="size-5 shrink-0" />
-                    <span className={cx("flex-1", labelClass)}>{label}</span>
-                    {badgeKey && count > 0 && (
-                      <span
+              {rail && <hr className="mx-3 border-line sb-lebar:hidden" />}
+              <ul className="flex flex-col gap-1">
+                {group.items.map(({ href, label, icon: Icon, badge: badgeKind, exact }) => {
+                  const active = path === href || (!exact && path.startsWith(`${href}/`));
+                  const badgeKey = badgeKind === true ? "actions" : badgeKind || undefined;
+                  const count = badgeKey ? (badgeCounts[badgeKey] ?? 0) : 0;
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        onClick={onNavigate}
+                        title={label}
+                        aria-current={active ? "page" : undefined}
                         className={cx(
-                          "min-w-5 rounded-full bg-warning-bg px-1.5 text-center text-xs font-bold text-warning",
-                          rail && "absolute right-0 top-0 sb-lebar:static",
+                          "relative isolate flex min-h-11 items-center gap-3 rounded-md border-l-4 border-transparent px-3 text-sm",
+                          rail && "justify-center sb-lebar:justify-start",
+                          active ? "font-semibold text-primary" : "text-ink hover:bg-subtle",
+                          focusRing,
                         )}
                       >
-                        <span aria-hidden>{count > 99 ? "99+" : count}</span>
-                        <span className="sr-only">
-                          {count} {BADGE_SR_LABEL[badgeKey]}
-                        </span>
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
-    </nav>
+                        {/* Sorotan menu aktif meluncur ke menu tujuan saat pindah halaman. */}
+                        {active && (
+                          <motion.span
+                            layoutId="sorotan-menu"
+                            aria-hidden
+                            className="absolute inset-y-0 -left-1 right-0 -z-10 rounded-md border-l-4 border-accent bg-primary-soft"
+                            transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                          />
+                        )}
+                        <Icon aria-hidden className="size-5 shrink-0" />
+                        <span className={cx("flex-1", labelClass)}>{label}</span>
+                        {badgeKey && count > 0 && (
+                          <span
+                            className={cx(
+                              "min-w-5 rounded-full bg-warning-bg px-1.5 text-center text-xs font-bold text-warning",
+                              rail && "absolute right-0 top-0 sb-lebar:static",
+                            )}
+                          >
+                            <span aria-hidden>{count > 99 ? "99+" : count}</span>
+                            <span className="sr-only">
+                              {count} {BADGE_SR_LABEL[badgeKey]}
+                            </span>
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </LayoutGroup>
+    </MotionProvider>
   );
 }
