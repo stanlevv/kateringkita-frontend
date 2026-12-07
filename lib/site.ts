@@ -5,7 +5,7 @@ export const SITE_URL = (process.env.SITE_URL || "https://ketringkita.edufin.app
 /** Nama situs. */
 export const SITE_NAME = "KateringKita";
 /** Judul bawaan halaman. */
-export const SITE_TITLE = "KateringKita — Kelola Pesanan Katering Kampus UB Malang";
+export const SITE_TITLE = "KateringKita | Kelola Pesanan Katering Kampus UB Malang";
 /** Deskripsi bawaan halaman untuk mesin pencari. */
 export const SITE_DESCRIPTION =
   "Terima pre-order makanan dari mahasiswa, atur kuota porsi, dan pantau penjualan dari satu dashboard. Untuk penjual katering di sekitar UB Malang.";

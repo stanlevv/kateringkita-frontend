@@ -205,7 +205,7 @@ export function ModerationTable(
                 </span>
               ),
             },
-            { key: "komentar", header: "Komentar", wrap: true, cell: (review) => review.comment ?? "—" },
+            { key: "komentar", header: "Komentar", wrap: true, cell: (review) => review.comment ?? "-" },
             {
               key: "pembeli",
               header: "Pembeli",

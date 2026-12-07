@@ -65,7 +65,7 @@ function RecommendationOutputView({ output }: { output: RecommendationOutput }) 
           {output.items.map((item) => (
             <li key={item.menu_id}>
               {item.qty}× {item.menu} · {item.toko} · {formatRupiah(item.subtotal)}
-              {item.reason && <span className="text-ink-muted"> — {item.reason}</span>}
+              {item.reason && <span className="text-ink-muted">: {item.reason}</span>}
             </li>
           ))}
         </ul>
@@ -148,7 +148,7 @@ export function AiResultCard({ aiResult, canEdit }: { aiResult: AiResult; canEdi
       {aiResult.verified_by && aiResult.verified_at && (
         <p className="text-sm text-ink-muted">
           {statusView.label} oleh {aiResult.verified_by.name} · {formatDateTime(aiResult.verified_at)}
-          {aiResult.catatan && <> — “{aiResult.catatan}”</>}
+          {aiResult.catatan && <>: “{aiResult.catatan}”</>}
         </p>
       )}
       {canEdit ? (

@@ -119,7 +119,7 @@ const FIELD_LABELS: Record<string, string> = {
 };
 
 const formatValue = (field: string, value: unknown): string => {
-  if (value === null || value === undefined) return "—";
+  if (value === null || value === undefined) return "-";
   if (field === "verification_status")
     return VERIFICATION_STATUSES[value as VerificationStatus]?.label ?? String(value);
   if (field === "is_open") return value && value !== "0" ? "Buka" : "Tutup";

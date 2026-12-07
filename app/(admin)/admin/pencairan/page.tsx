@@ -26,7 +26,7 @@ const PAYMENT_METHOD_LABELS: Record<PendingRefund["method"], string> = {
 };
 const CANCELLED_BY_LABELS = { customer: "pembeli", merchant: "penjual", system: "sistem" } as const;
 
-// Isi sel rekening toko, atau "—" bila toko belum mengisi rekening.
+// Isi sel rekening toko, atau "-" bila toko belum mengisi rekening.
 const bankAccountCell = (balance: MerchantBalance) =>
   balance.account ? (
     <span>
@@ -35,7 +35,7 @@ const bankAccountCell = (balance: MerchantBalance) =>
       <span className="text-ink-muted">a.n. {balance.account.account_name}</span>
     </span>
   ) : (
-    "—"
+    "-"
   );
 
 // Kolom tabel dana yang harus dikembalikan; kolom Aksi berisi MarkRefundDialog.
@@ -124,7 +124,7 @@ const HISTORY_COLUMNS: Column<Payout>[] = [
       </span>
     ),
   },
-  { key: "admin", header: "Admin", cell: (payout) => payout.admin_name ?? "—" },
+  { key: "admin", header: "Admin", cell: (payout) => payout.admin_name ?? "-" },
 ];
 
 /**
@@ -194,7 +194,7 @@ export default async function PayoutsPage({ searchParams }: { searchParams: Prom
                       balance.platform_discount ? (
                         <span className="font-mono">{formatRupiah(balance.platform_discount)}</span>
                       ) : (
-                        "—"
+                        "-"
                       ),
                   },
                   {

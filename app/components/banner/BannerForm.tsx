@@ -167,7 +167,7 @@ export function BannerForm({
               <option value="">Pilih voucher</option>
               {vouchers.map((voucher) => (
                 <option key={voucher.id} value={voucher.id}>
-                  {voucher.code} — {voucher.label}
+                  {voucher.code}: {voucher.label}
                 </option>
               ))}
             </Select>

@@ -264,7 +264,7 @@ export function PromoList({
                             Hapus
                           </Button>
                         ) : (
-                          <p className="text-sm text-ink-muted">Sudah dipakai — nonaktifkan saja</p>
+                          <p className="text-sm text-ink-muted">Sudah dipakai, nonaktifkan saja</p>
                         )}
                       </div>
                     )}

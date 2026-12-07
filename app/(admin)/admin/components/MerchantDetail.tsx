@@ -72,7 +72,7 @@ export function MerchantDetail({ merchant }: { merchant: AdminMerchantDetail }) 
         <dl className="flex flex-col gap-2">
           <DetailRow label="Nama">{merchant.owner.full_name}</DetailRow>
           <DetailRow label="Telepon">{formatPhone(merchant.owner.phone)}</DetailRow>
-          <DetailRow label="Email">{merchant.owner.email ?? "—"}</DetailRow>
+          <DetailRow label="Email">{merchant.owner.email ?? "-"}</DetailRow>
         </dl>
       </SectionCard>
       <SectionCard title="Checklist">

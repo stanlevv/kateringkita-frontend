@@ -92,7 +92,7 @@ function buildColumns(tab: TicketTab, now: number): Column<TicketSummary>[] {
     {
       key: "pesanan",
       header: "Pesanan",
-      cell: (ticket) => (ticket.order_code ? <span className="font-mono">{ticket.order_code}</span> : "—"),
+      cell: (ticket) => (ticket.order_code ? <span className="font-mono">{ticket.order_code}</span> : "-"),
     },
     {
       key: "terakhir",

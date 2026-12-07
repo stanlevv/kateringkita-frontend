@@ -128,7 +128,7 @@ export function TicketDetailView({ ticket }: { ticket: TicketDetail }) {
                   {formatPhone(ticket.customer.phone)}
                 </a>
               </DetailRow>
-              <DetailRow label="Email">{ticket.customer.email ?? "—"}</DetailRow>
+              <DetailRow label="Email">{ticket.customer.email ?? "-"}</DetailRow>
             </dl>
             <Link
               href={`/admin/tiket?status=semua&q=${encodeURIComponent(ticket.customer.phone)}`}

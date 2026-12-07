@@ -267,7 +267,7 @@ describe("galat data", () => {
   it("sudah ada data lalu halaman galat -> data terakhir tetap + banner, aksi tetap bisa", () => {
     const { rerender } = render(dashboardTree(loadData()));
     rerender(dashboardTree(null, true));
-    expect(screen.getByText(/Koneksi terputus — data terakhir \d\d\.\d\d\. Mencoba lagi…/)).toBeInTheDocument();
+    expect(screen.getByText(/Koneksi terputus. Data terakhir \d\d\.\d\d\. Mencoba lagi…/)).toBeInTheDocument();
     expect(card().getByRole("button", { name: "Konfirmasi" })).toBeEnabled();
     expect(screen.queryByText("Data dashboard belum bisa dimuat")).toBeNull();
     rerender(dashboardTree(loadData()));
@@ -286,7 +286,7 @@ describe("galat data", () => {
     const syncedTime = formatTime(new Date().toISOString());
     fetchMock.mockImplementation(async () => failedResponse());
     await advance(5000);
-    expect(screen.getByText(`Koneksi terputus — data terakhir ${syncedTime}. Mencoba lagi…`)).toBeInTheDocument();
+    expect(screen.getByText(`Koneksi terputus. Data terakhir ${syncedTime}. Mencoba lagi…`)).toBeInTheDocument();
     expect(card().getByRole("button", { name: "Konfirmasi" })).toBeEnabled();
     fetchMock.mockImplementation(async () => okResponse());
     await advance(10_000);
@@ -338,7 +338,7 @@ describe("status dapur di luar jam buka", () => {
       </StoreStatusProvider>,
     );
     expect(
-      screen.getByText("Di luar jam buka (07.00–16.00) — pembeli belum bisa memesan sampai 07.00"),
+      screen.getByText("Di luar jam buka (07.00–16.00), pembeli belum bisa memesan sampai 07.00"),
     ).toBeInTheDocument();
   });
 });
