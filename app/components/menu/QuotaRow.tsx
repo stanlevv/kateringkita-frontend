@@ -1,4 +1,4 @@
-// Komponen QuotaRow: satu baris kuota menu (nama, badge stok, rincian porsi, stepper kuota, tombol +5/+10).
+// Komponen QuotaRow: satu baris kuota menu (nama, badge stok, sisa porsi, rincian porsi, stepper kuota, tombol +5/+10).
 // Dipakai QuotaPanel di dashboard. Badge stoknya juga dipakai MenuCard di halaman Menu.
 // "use client": komponen ini berjalan di peramban (client component) karena memakai state, efek, atau router.
 "use client";
@@ -49,9 +49,16 @@ export function QuotaRow({
           {badge.label}
         </Badge>
       </div>
-      <p className="text-sm text-ink-muted">
-        Tersedia {menu.available} · Ditahan {menu.held_today} · Terjual {menu.sold_today}
-      </p>
+      {/* Sisa porsi jadi angka utama: kuota total di stepper tidak berkurang saat ada pesanan. */}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <p className="text-sm text-ink-muted">
+          <span className="font-mono text-2xl font-semibold text-ink">{menu.available}</span> sisa dari{" "}
+          {menu.quota_today} porsi
+        </p>
+        <p className="text-sm text-ink-muted">
+          Ditahan {menu.held_today} · Terjual {menu.sold_today}
+        </p>
+      </div>
       <Stepper
         value={menu.quota_today}
         min={menu.sold_today + menu.held_today}

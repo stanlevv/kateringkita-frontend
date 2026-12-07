@@ -11,11 +11,12 @@ const baseMenu = menus()[0]; // kuota 40, terjual 22, ditahan 3 -> tersedia 15
 const menuWith = (patch: Partial<MerchantMenu>): MerchantMenu => ({ ...baseMenu, ...patch });
 
 describe("QuotaRow (brief §5)", () => {
-  it("baris: nama, badge stok ikon+teks, Tersedia · Ditahan · Terjual", () => {
+  it("baris: nama, badge stok ikon+teks, sisa dari kuota, Ditahan · Terjual", () => {
     render(<QuotaRow menu={baseMenu} onQuotaChange={vi.fn()} />);
     expect(screen.getByText("Nasi Ayam Bakar Madu")).toBeInTheDocument();
     expect(screen.getByText("Aman").closest("span")?.querySelector("svg")).not.toBeNull();
-    expect(screen.getByText("Tersedia 15 · Ditahan 3 · Terjual 22")).toBeInTheDocument();
+    expect(screen.getByText("15").closest("p")).toHaveTextContent("15 sisa dari 40 porsi");
+    expect(screen.getByText("Ditahan 3 · Terjual 22")).toBeInTheDocument();
   });
   it("batas bawah = terjual + ditahan: tombol − nonaktif + keterangan", () => {
     render(<QuotaRow menu={menuWith({ quota_today: 25, available: 0 })} onQuotaChange={vi.fn()} />);

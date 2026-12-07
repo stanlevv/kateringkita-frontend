@@ -39,7 +39,7 @@ export function CollapsibleSidebar({
   return (
     <aside
       data-sidebar={mode}
-      className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col gap-4 overflow-y-auto border-r border-line bg-surface p-2 md:flex sb-lebar:w-64 sb-lebar:p-3"
+      className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-r border-line bg-surface p-2 md:flex sb-lebar:w-64 sb-lebar:p-3"
     >
       <div className="flex flex-col items-center gap-2 sb-lebar:flex-row sb-lebar:justify-between">
         {topContent}
