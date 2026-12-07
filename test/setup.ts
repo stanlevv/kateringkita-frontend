@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { afterEach } from "vitest";
 import { cleanup } from "@testing-library/react";
+import { MotionGlobalConfig } from "motion/react";
 
 // jsdom belum punya showModal/close pada <dialog>. showModal meniru browser:
 // fokus pindah ke elemen pertama yang dapat difokus di dalam dialog.
@@ -14,3 +15,6 @@ HTMLDialogElement.prototype.close = function () {
 };
 
 afterEach(() => cleanup());
+
+// Animasi Motion selesai seketika di tes, jadi kartu yang keluar tidak tertahan di DOM.
+MotionGlobalConfig.skipAnimations = true;

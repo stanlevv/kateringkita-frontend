@@ -38,4 +38,15 @@ describe("menu akun (disclosure)", () => {
     await userEvent.tab(); // keluar dari menu
     expect(screen.queryByRole("link", { name: "Pengaturan akun" })).toBeNull();
   });
+
+  it("lingkaran profil: logo toko bila ada, inisial nama bila tidak", () => {
+    const { container, unmount } = render(
+      <AccountMenu userName="Rohan Rifqi" merchantName="Dapur Barokah" avatarUrl="https://cdn.contoh/logo.webp" />,
+    );
+    expect(container.querySelector("img")?.getAttribute("src")).toBe("https://cdn.contoh/logo.webp");
+    expect(screen.queryByText("RR")).toBeNull();
+    unmount();
+    render(<AccountMenu userName="Rohan Rifqi" merchantName="Dapur Barokah" avatarUrl={null} />);
+    expect(screen.getByText("RR")).toBeInTheDocument();
+  });
 });

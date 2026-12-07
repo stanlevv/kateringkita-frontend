@@ -7,6 +7,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { Inbox } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { orderAction } from "@/app/actions/orders";
 import { callAction } from "@/lib/action";
 import { Button } from "@/app/components/ui/Button";
@@ -227,20 +228,32 @@ export function OrderQueue({
           </p>
         ) : (
           <div className="grid gap-4 2xl:grid-cols-2">
-            {visibleOrders.map((order) => (
-              <OrderCard
-                key={order.code}
-                order={order}
-                holdSecondsLeft={holdSecondsLeft(order, now)}
-                now={now}
-                isNew={newOrderCodes.includes(order.code)}
-                pending={pending[order.code]?.action ?? sending[order.code]}
-                unreadChatCount={unreadChatCounts?.[order.code]}
-                onAction={(action) => startAction(order, action)}
-                onReject={() => setRejectCode(order.code)}
-                onSlip={() => setSlipCode(order.code)}
-              />
-            ))}
+            {/* Kartu yang pindah tab, ditolak, atau dibatalkan bergeser halus; pesanan baru masuk dengan membesar dan memudar. */}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleOrders.map((order) => (
+                <motion.div
+                  key={order.code}
+                  layout
+                  className="grid"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 32, opacity: { duration: 0.18 } }}
+                >
+                  <OrderCard
+                    order={order}
+                    holdSecondsLeft={holdSecondsLeft(order, now)}
+                    now={now}
+                    isNew={newOrderCodes.includes(order.code)}
+                    pending={pending[order.code]?.action ?? sending[order.code]}
+                    unreadChatCount={unreadChatCounts?.[order.code]}
+                    onAction={(action) => startAction(order, action)}
+                    onReject={() => setRejectCode(order.code)}
+                    onSlip={() => setSlipCode(order.code)}
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
         )}
       </div>

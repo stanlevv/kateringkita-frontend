@@ -23,3 +23,35 @@
 body {
   @apply bg-canvas text-ink font-sans;
 }
+
+/* Laci (Drawer) meluncur masuk dan keluar dari sisi layar, latar gelapnya memudar. Dipakai app/components/ui/Drawer.tsx. */
+@keyframes kk-laci-kiri-masuk {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes kk-laci-kiri-keluar {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes kk-laci-kanan-masuk {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes kk-laci-kanan-keluar {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes kk-latar-masuk {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes kk-latar-keluar {
+  to {
+    opacity: 0;
+  }
+}
