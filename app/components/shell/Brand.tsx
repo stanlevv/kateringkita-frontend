@@ -2,23 +2,18 @@
 import { cx } from "@/app/components/ui/cx";
 
 /**
- * Logo aplikasi mobile (tudung saji + uap) sebagai SVG; warna dari currentColor. Sama dengan app/icon.svg.
+ * Logo tudung saji sebagai SVG: kubah, knob, dan alas memakai currentColor; garis kilau di kubah memakai warna
+ * accent supaya tampak seperti lubang ke latar oranye di belakangnya. Sama dengan app/icon.svg.
  * @param props.className kelas ukuran/warna
  * @returns elemen `svg`
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
-      <path
-        d="M9.4 3.9c-.55.75-.55 1.5 0 2.25M12 3.4c-.6.8-.6 1.6 0 2.4M14.6 3.9c-.55.75-.55 1.5 0 2.25"
-        stroke="currentColor"
-        strokeOpacity=".75"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <circle cx="12" cy="8.9" r="1.25" fill="currentColor" />
-      <path d="M5.4 17.2a6.6 6.6 0 0 1 13.2 0z" fill="currentColor" />
-      <rect x="4" y="18.4" width="16" height="2" rx="1" fill="currentColor" />
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden className={className}>
+      <path d="M14 41A18 18 0 0 1 50 41z" fill="currentColor" />
+      <path d="M22 36A11 11 0 0 1 30 27" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="32" cy="20" r="3.2" fill="currentColor" />
+      <rect x="10" y="43" width="44" height="4.5" rx="2.25" fill="currentColor" />
     </svg>
   );
 }
