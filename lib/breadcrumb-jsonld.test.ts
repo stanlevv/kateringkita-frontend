@@ -5,7 +5,12 @@ import { breadcrumbJsonLd } from "./breadcrumb-jsonld";
 
 describe("breadcrumbJsonLd", () => {
   it("beranda di posisi 1, lalu jalur halaman dengan URL absolut", () => {
-    expect(breadcrumbJsonLd([{ name: "Katering", path: "/toko" }, { name: "Dapur Ani", path: "/toko/ani" }])).toEqual({
+    expect(
+      breadcrumbJsonLd([
+        { name: "Katering", path: "/toko" },
+        { name: "Dapur Ani", path: "/toko/ani" },
+      ]),
+    ).toEqual({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
