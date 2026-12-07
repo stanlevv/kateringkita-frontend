@@ -70,7 +70,7 @@ describe("PromoList", () => {
     renderList();
     expect(screen.queryByRole("button", { name: "Hapus HEMAT10" })).toBeNull();
     expect(
-      within(screen.getByRole("article", { name: "HEMAT10" })).getByText("Sudah dipakai — nonaktifkan saja"),
+      within(screen.getByRole("article", { name: "HEMAT10" })).getByText("Sudah dipakai, nonaktifkan saja"),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Hapus SARAPAN5K" })).toBeInTheDocument();
   });

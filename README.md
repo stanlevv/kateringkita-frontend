@@ -1,4 +1,4 @@
-# 🍱 KateringKita — Merchant & Admin Web Dashboard
+# 🍱 KateringKita: Merchant & Admin Web Dashboard
 
 <div align="center">
 

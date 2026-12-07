@@ -24,9 +24,9 @@ describe("KpiRow", () => {
     expect(kpi("Rata-rata siap")).toHaveTextContent("12 menit");
     expect(screen.queryByText(/kemarin/)).toBeNull();
   });
-  it("averageReadyMinutes null -> —; kapasitas total 0 -> 0 %", () => {
+  it("averageReadyMinutes null -> -; kapasitas total 0 -> 0 %", () => {
     render(<KpiRow summary={{ ...SUMMARY, averageReadyMinutes: null, capacity: { used: 0, total: 0 } }} />);
-    expect(kpi("Rata-rata siap")).toHaveTextContent("—");
+    expect(kpi("Rata-rata siap")).toHaveTextContent("-");
     expect(screen.getByText("belum ada pesanan siap hari ini")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Kapasitas terpakai" })).toHaveAttribute("aria-valuenow", "0");
   });

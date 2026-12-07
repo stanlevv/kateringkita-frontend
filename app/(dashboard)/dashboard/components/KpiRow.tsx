@@ -46,7 +46,7 @@ export function KpiRow({ summary }: { summary: TodaySummary }) {
       <KpiCard
         label="Rata-rata siap"
         icon={Timer}
-        value={summary.averageReadyMinutes === null ? "—" : `${summary.averageReadyMinutes} menit`}
+        value={summary.averageReadyMinutes === null ? "-" : `${summary.averageReadyMinutes} menit`}
         hint={summary.averageReadyMinutes === null ? "belum ada pesanan siap hari ini" : "dari konfirmasi sampai siap"}
       />
     </section>

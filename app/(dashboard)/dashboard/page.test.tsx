@@ -126,7 +126,7 @@ describe("state brief §6 per skenario", () => {
     expect(screen.getByRole("button", { name: "Atur kuota" })).toBeInTheDocument();
     expect(kpi("Omzet hari ini")).toHaveTextContent("Rp 0");
     expect(kpi("Kapasitas terpakai")).toHaveTextContent("0/0");
-    expect(kpi("Rata-rata siap")).toHaveTextContent("—");
+    expect(kpi("Rata-rata siap")).toHaveTextContent("-");
     expect(screen.getByText("Belum ada penjualan hari ini.")).toBeInTheDocument();
   });
   it("gagal-muat -> pesan + Coba lagi memuat ulang", async () => {
@@ -138,11 +138,11 @@ describe("state brief §6 per skenario", () => {
   it("dapur-tutup -> banner + Buka sekarang memakai status dapur bersama", async () => {
     setStoreOpen.mockResolvedValue({ data: { is_open: true } });
     await renderPage("dapur-tutup");
-    expect(screen.getByText("Dapur tutup — pembeli tidak bisa memesan")).toBeInTheDocument();
+    expect(screen.getByText("Dapur tutup, pembeli tidak bisa memesan")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Ringkasan hari ini" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Buka sekarang" }));
     expect(setStoreOpen).toHaveBeenCalledWith(true);
-    await waitFor(() => expect(screen.queryByText("Dapur tutup — pembeli tidak bisa memesan")).toBeNull());
+    await waitFor(() => expect(screen.queryByText("Dapur tutup, pembeli tidak bisa memesan")).toBeNull());
   });
   it("luar-jam -> banner jam buka + tautan Pengaturan", async () => {
     await renderPage("luar-jam");
@@ -192,7 +192,7 @@ describe("state brief §6 per skenario", () => {
     act(() => {
       window.dispatchEvent(new Event("offline"));
     });
-    expect(screen.getByText(/Koneksi terputus — data terakhir \d\d\.\d\d\. Mencoba lagi…/)).toBeInTheDocument();
+    expect(screen.getByText(/Koneksi terputus. Data terakhir \d\d\.\d\d\. Mencoba lagi…/)).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Konfirmasi" })[0]).toBeEnabled();
   });
 });

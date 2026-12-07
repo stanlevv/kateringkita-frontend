@@ -230,7 +230,7 @@ function DashboardContent({
               </Button>
             }
           >
-            Dapur tutup — pembeli tidak bisa memesan
+            Dapur tutup, pembeli tidak bisa memesan
           </Banner>
         )}
         {isOutsideOpenHours(serverNow, openTime, closeTime) && (
@@ -245,7 +245,7 @@ function DashboardContent({
               </Link>
             }
           >
-            {`Di luar jam buka (${openHoursLabel(openTime, closeTime)}) — pembeli belum bisa memesan sampai ${openTime.replace(":", ".")}`}
+            {`Di luar jam buka (${openHoursLabel(openTime, closeTime)}), pembeli belum bisa memesan sampai ${openTime.replace(":", ".")}`}
           </Banner>
         )}
         {(!hasPickupPoints || menus.length === 0) && (

@@ -10,7 +10,7 @@ import { formatTime } from "@/lib/format";
 export function SyncBanner({ lastSyncedAt }: { lastSyncedAt: number }) {
   return (
     <Banner tone="warning">
-      Koneksi terputus — data terakhir {formatTime(new Date(lastSyncedAt).toISOString())}. Mencoba lagi…
+      Koneksi terputus. Data terakhir {formatTime(new Date(lastSyncedAt).toISOString())}. Mencoba lagi…
     </Banner>
   );
 }

@@ -144,7 +144,7 @@ function PopupForm({
           <option value="">Tanpa voucher</option>
           {withCurrentVoucher(vouchers, popup?.promo ?? null).map((voucher) => (
             <option key={voucher.id} value={voucher.id}>
-              {voucher.code} — {voucher.label}
+              {voucher.code}: {voucher.label}
             </option>
           ))}
         </Select>

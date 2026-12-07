@@ -26,14 +26,14 @@ const COLUMNS: Column<AuditLog>[] = [
   { key: "admin", header: "Admin", cell: (log) => log.admin_name },
   { key: "aksi", header: "Aksi", cell: (log) => actionLabel(log.action) },
   { key: "target", header: "Target", cell: (log) => targetLabel(log.target_type, log.target_id) },
-  { key: "alasan", header: "Alasan", wrap: true, cell: (log) => log.reason ?? "—" },
+  { key: "alasan", header: "Alasan", wrap: true, cell: (log) => log.reason ?? "-" },
   {
     key: "perubahan",
     header: "Perubahan",
     wrap: true,
     cell: (log) => {
       const changes = listChanges(log.before, log.after);
-      if (changes.length === 0) return "—";
+      if (changes.length === 0) return "-";
       return (
         <ul>
           {changes.map((change) => (

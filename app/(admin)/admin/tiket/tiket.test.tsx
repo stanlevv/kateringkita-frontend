@@ -113,7 +113,7 @@ describe("/admin/tiket daftar", () => {
     const table = within(screen.getByRole("table", { name: "Daftar tiket" }));
     expect(table.getByText("Lainnya")).toBeInTheDocument();
     expect(table.getByText("dari Admin")).toBeInTheDocument();
-    expect(table.getByText("—")).toBeInTheDocument();
+    expect(table.getByText("-")).toBeInTheDocument();
   });
 
   it("tab Semua tanpa status ke backend dan menampilkan kolom status", async () => {
@@ -333,7 +333,7 @@ describe("/admin/tiket/[code] detail", () => {
     expect(screen.getByRole("button", { name: "Kirim balasan" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Tutup tiket" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Pesanan terkait" })).toBeNull();
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getByText("-")).toBeInTheDocument();
     expect(screen.getByText("Menunggu")).toBeInTheDocument();
   });
 

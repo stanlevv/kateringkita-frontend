@@ -48,17 +48,17 @@ describe("label log", () => {
       { field: "Status verifikasi", before: "Menunggu", after: "Ditangguhkan" },
       { field: "Status dapur", before: "Buka", after: "Tutup" },
       { field: "Aktif", before: "tidak", after: "ya" },
-      { field: "Alasan penangguhan", before: "—", after: "Menu palsu" },
-      { field: "Diverifikasi pada", before: "—", after: expect.stringMatching(/31 Okt 2026/) },
+      { field: "Alasan penangguhan", before: "-", after: "Menu palsu" },
+      { field: "Diverifikasi pada", before: "-", after: expect.stringMatching(/31 Okt 2026/) },
       { field: "zzz", before: "1", after: "2" },
     ]);
     expect(
       listChanges({ sort_order: 1, name: "A" }, { sort_order: 2, name: "B" }).map((change) => change.field),
     ).toEqual(["Urutan", "Nama"]);
   });
-  it("tanpa before (buat): lama '—'; null dan objek bersarang", () => {
-    expect(listChanges(null, { nama: "Soto", x: null })).toEqual([{ field: "nama", before: "—", after: "Soto" }]);
-    expect(listChanges({ a: null }, { a: 5 })).toEqual([{ field: "a", before: "—", after: "5" }]);
+  it("tanpa before (buat): lama '-'; null dan objek bersarang", () => {
+    expect(listChanges(null, { nama: "Soto", x: null })).toEqual([{ field: "nama", before: "-", after: "Soto" }]);
+    expect(listChanges({ a: null }, { a: 5 })).toEqual([{ field: "a", before: "-", after: "5" }]);
     expect(listChanges(null, null)).toEqual([]);
   });
 });
