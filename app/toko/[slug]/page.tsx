@@ -9,6 +9,7 @@ import { JsonLd } from "@/app/components/JsonLd";
 import { Brand } from "@/app/components/shell/Brand";
 import { LinkButton } from "@/app/components/ui/LinkButton";
 import { areaSlug } from "@/lib/area";
+import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { formatRupiah } from "@/lib/format";
 import { merchantJsonLd } from "@/lib/merchant-jsonld";
 import { BUYER_APP_URL, SITE_NAME } from "@/lib/site";
@@ -87,6 +88,12 @@ export default async function TokoPage({ params }: Props) {
   return (
     <>
       <JsonLd data={merchantJsonLd(profile, menus)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Katering", path: "/toko" },
+          { name: profile.business_name, path: `/toko/${profile.slug}` },
+        ])}
+      />
       <header className="border-b border-line bg-surface">
         <div className={`${WRAP} flex h-16 items-center justify-between`}>
           <Link href="/" aria-label="KateringKita, beranda" className="rounded-md">

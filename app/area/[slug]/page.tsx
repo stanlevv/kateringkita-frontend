@@ -6,8 +6,10 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 import { Star } from "lucide-react";
+import { JsonLd } from "@/app/components/JsonLd";
 import { Brand } from "@/app/components/shell/Brand";
 import { AREA_MIN_STORES, areaSlug, parseAreaId } from "@/lib/area";
+import { breadcrumbJsonLd } from "@/lib/breadcrumb-jsonld";
 import { formatRupiah } from "@/lib/format";
 import { SITE_NAME } from "@/lib/site";
 import { getMerchantMenus, getPublicMerchants } from "@/services/catalog.service";
@@ -93,6 +95,12 @@ export default async function AreaPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Katering", path: "/toko" },
+          { name: point.name, path: `/area/${areaSlug(point)}` },
+        ])}
+      />
       <header className="border-b border-line bg-surface">
         <div className={`${WRAP} flex h-16 items-center justify-between`}>
           <Link href="/" aria-label="KateringKita, beranda" className="rounded-md">
