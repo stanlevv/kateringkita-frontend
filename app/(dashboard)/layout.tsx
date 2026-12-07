@@ -58,6 +58,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       : null;
   const userName = String(user.full_name ?? "Penjual");
   const merchantName = String(merchant?.business_name ?? "");
+  const avatarUrl = "data" in profile ? profile.data.logo_url : null;
 
   return (
     <StoreStatusProvider store={store}>
@@ -81,6 +82,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <Header
                 userName={userName}
                 merchantName={merchantName}
+                avatarUrl={avatarUrl}
                 store={store}
                 badge={badge}
                 unreadNotifications={unreadNotifications}

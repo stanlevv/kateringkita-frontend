@@ -18,6 +18,7 @@ import type { StoreInfo } from "./StoreStatus";
  * @param props.admin panel admin (tanpa kotak cari)
  * @param props.level tingkat admin untuk menyaring menu
  * @param props.queues hitungan antrean admin untuk lencana menu, atau null bila gagal dimuat
+ * @param props.avatarUrl logo toko untuk lingkaran profil di menu akun
  * @returns elemen `header`
  */
 export function Header({
@@ -30,6 +31,7 @@ export function Header({
   admin = false,
   level,
   queues,
+  avatarUrl,
 }: {
   userName: string;
   merchantName: string;
@@ -40,6 +42,7 @@ export function Header({
   admin?: boolean;
   level?: unknown;
   queues?: AdminQueues | null;
+  avatarUrl?: string | null;
 }) {
   return (
     <header className="sticky top-0 z-20 flex min-h-16 items-center gap-3 border-b border-line bg-surface px-4">
@@ -74,7 +77,7 @@ export function Header({
         <span className="hidden md:block">
           <Clock />
         </span>
-        <AccountMenu userName={userName} merchantName={merchantName} admin={admin} />
+        <AccountMenu userName={userName} merchantName={merchantName} admin={admin} avatarUrl={avatarUrl} />
       </div>
     </header>
   );

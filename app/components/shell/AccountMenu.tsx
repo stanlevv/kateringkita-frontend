@@ -5,6 +5,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, CircleHelp, LogOut, UserCog } from "lucide-react";
 import { logout } from "@/app/actions/auth";
@@ -24,16 +25,19 @@ const itemClass = cx(
  * @param props.userName nama pengguna (inisial dan nama di tombol)
  * @param props.merchantName nama toko (atau "Admin")
  * @param props.admin panel admin: tautan akun ke /admin/akun
+ * @param props.avatarUrl logo toko dari Pengaturan; bila kosong, lingkaran berisi inisial nama
  * @returns elemen `div` berisi tombol dan panel
  */
 export function AccountMenu({
   userName,
   merchantName,
   admin = false,
+  avatarUrl,
 }: {
   userName: string;
   merchantName: string;
   admin?: boolean;
+  avatarUrl?: string | null;
 }) {
   // 1. Status buka, ref wadah (untuk deteksi klik luar) dan ref tombol (untuk mengembalikan fokus).
   const [open, setOpen] = useState(false);
@@ -77,9 +81,13 @@ export function AccountMenu({
       >
         <span
           aria-hidden
-          className="flex size-8 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary"
+          className="relative flex size-8 items-center justify-center overflow-hidden rounded-full bg-primary-soft text-xs font-bold text-primary"
         >
-          {initials(userName)}
+          {avatarUrl ? (
+            <Image src={avatarUrl} alt="" fill unoptimized sizes="32px" className="object-cover" />
+          ) : (
+            initials(userName)
+          )}
         </span>
         <span className="hidden text-left leading-tight lg:block">
           <span className="block text-sm font-semibold text-ink">{userName}</span>
