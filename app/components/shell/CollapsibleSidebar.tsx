@@ -12,7 +12,8 @@ import { SIDEBAR_COOKIE, type SidebarMode } from "@/lib/shell";
  * Bingkai sidebar. Di ≥ 1280 px tombolnya menciutkan/melebarkan sidebar dan pilihan disimpan setahun di cookie
  * `kk-sidebar` (data kecil di peramban yang ikut terkirim ke server, sehingga layout server langsung merender lebar
  * yang benar tanpa kedip). Nilai cookie "lebar"/"ringkas" tetap karena dibaca layout server dan varian CSS `sb-lebar:`.
- * Lebar diganti seketika (tanpa animasi width) supaya konten tidak reflow berkali-kali.
+ * Lebar berubah halus dalam 200 ms (instan bila perangkat memakai pengaturan kurangi gerakan). Isi tidak dibungkus
+ * ulang selama transisi (whitespace-nowrap) dan yang belum muat dipotong (overflow-hidden).
  * Susunan: bilah logo setinggi header (64 px, sejajar kotak cari), daftar menu yang bisa digulir, lalu kaki (status
  * dapur) yang tetap menempel di bawah.
  * @param props.mode mode awal dari cookie ("lebar" atau "ringkas")
@@ -57,7 +58,7 @@ export function CollapsibleSidebar({
   return (
     <aside
       data-sidebar={mode}
-      className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col border-r border-line bg-surface md:flex sb-lebar:w-64"
+      className="sticky top-0 hidden h-dvh w-16 shrink-0 flex-col overflow-hidden whitespace-nowrap border-r border-line bg-surface transition-[width] duration-200 ease-out motion-reduce:transition-none md:flex sb-lebar:w-64"
     >
       <div className="flex h-16 shrink-0 items-center justify-center border-b border-line px-2 sb-lebar:justify-between sb-lebar:px-3">
         {topContent}
