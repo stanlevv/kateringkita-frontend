@@ -10,6 +10,7 @@ import { cookies } from "next/headers";
 import { ChatNotifier } from "@/app/components/shell/ChatNotifier";
 import { OnboardingProvider } from "@/app/components/onboarding/OnboardingProvider";
 import { Header } from "@/app/components/shell/Header";
+import { MotionProvider } from "@/app/components/ui/MotionProvider";
 import { Sidebar } from "@/app/components/shell/Sidebar";
 import { StoreStatusProvider, type StoreInfo } from "@/app/components/shell/StoreStatus";
 import { VerificationBanner } from "@/app/components/VerificationBanner";
@@ -91,7 +92,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
                 <EmailVerificationBanner user={user} />
               </div>
               <main id="konten" tabIndex={-1} className="flex-1 p-4 md:p-6">
-                {children}
+                <MotionProvider>{children}</MotionProvider>
               </main>
             </div>
           </div>
