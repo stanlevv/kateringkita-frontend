@@ -47,20 +47,25 @@ export function Sidebar({
   return (
     <CollapsibleSidebar
       mode={mode}
-      topContent={
-        <>
-          <Brand rail />
-          <MobileNav
-            rail
-            store={store}
-            badge={badge}
-            unreadNotifications={unreadNotifications}
-            unreadChats={unreadChats}
-            admin={admin}
-            level={level}
-            queues={queues}
-          />
-        </>
+      topContent={<Brand rail />}
+      railContent={
+        <MobileNav
+          rail
+          store={store}
+          badge={badge}
+          unreadNotifications={unreadNotifications}
+          unreadChats={unreadChats}
+          admin={admin}
+          level={level}
+          queues={queues}
+        />
+      }
+      footer={
+        admin ? undefined : store ? (
+          <StoreStatusToggle rail />
+        ) : (
+          <p className="hidden text-xs text-ink-muted sb-lebar:block">Status dapur tidak dapat dimuat.</p>
+        )
       }
     >
       <div className="flex-1">
@@ -74,15 +79,6 @@ export function Sidebar({
           queues={queues}
         />
       </div>
-      {!admin && (
-        <div className="border-t border-line pt-3">
-          {store ? (
-            <StoreStatusToggle rail />
-          ) : (
-            <p className="hidden text-xs text-ink-muted sb-lebar:block">Status dapur tidak dapat dimuat.</p>
-          )}
-        </div>
-      )}
     </CollapsibleSidebar>
   );
 }
