@@ -12,7 +12,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // Bentuk sama dengan LogoMark (app/components/shell/Brand.tsx), diisi putih.
-const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M9.4 3.9c-.55.75-.55 1.5 0 2.25M12 3.4c-.6.8-.6 1.6 0 2.4M14.6 3.9c-.55.75-.55 1.5 0 2.25" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="8.9" r="1.25" fill="#fff"/><path d="M5.4 17.2a6.6 6.6 0 0 1 13.2 0z" fill="#fff"/><rect x="4" y="18.4" width="16" height="2" rx="1" fill="#fff"/></svg>`;
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><path d="M14 41A18 18 0 0 1 50 41z" fill="#fff"/><path d="M22 36A11 11 0 0 1 30 27" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="20" r="3.2" fill="#fff"/><rect x="10" y="43" width="44" height="4.5" rx="2.25" fill="#fff"/></svg>`;
 /** Warna gambar: oranye merek, teks utama, teks redup, dan garis. */
 const ORANGE = "#C2410C",
   INK = "#262017",
