@@ -48,6 +48,13 @@ const FIXED_ACTION_LABELS: Record<string, string> = {
   "refund.mark": "Tandai dana dikembalikan",
   "ticket.reply": "Balas tiket bantuan",
   "ticket.close": "Tutup tiket bantuan",
+  "admin.create": "Tambah admin",
+  "customer.create": "Tambah pembeli",
+  "ai_result.verify": "Verifikasi hasil AI",
+  "menu.photo_remove": "Hapus foto menu",
+  "notification.broadcast": "Kirim pengumuman",
+  "settings.cs_whatsapp": "Ubah WhatsApp layanan pelanggan",
+  "settings.maintenance": "Ubah mode perawatan",
 };
 
 /** Semua aksi yang dikenal, untuk pilihan penyaring: pasangan [kode, label]. */
