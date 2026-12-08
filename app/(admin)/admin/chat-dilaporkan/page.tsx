@@ -67,6 +67,11 @@ export default async function ChatReportsPage({
                   <span className="flex flex-wrap items-center justify-between gap-2">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-mono font-semibold text-primary">{report.order_code}</span>
+                      {report.resolved_at !== null && (
+                        <span className="rounded-md bg-success-bg px-2 py-1 text-sm font-medium text-success">
+                          Selesai
+                        </span>
+                      )}
                       {report.reviewed_at === null && (
                         <span className="rounded-md bg-info-bg px-2 py-1 text-sm font-medium text-info">
                           Belum dibuka

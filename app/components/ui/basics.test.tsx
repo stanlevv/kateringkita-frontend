@@ -57,6 +57,16 @@ describe("Badge status", () => {
     expect(screen.getByText("Virtual Account")).toBeInTheDocument();
     expect(screen.getByText("Menunggu verifikasi")).toBeInTheDocument();
   });
+  it("PaymentBadge: lunas + pesanan batal/kedaluwarsa = Akan dikembalikan; lunas biasa tetap Lunas", () => {
+    const { rerender } = render(<PaymentBadge method="online" status="paid" orderStatus="cancelled" />);
+    expect(screen.getByText("Akan dikembalikan")).toBeInTheDocument();
+    rerender(<PaymentBadge method="online" status="paid" orderStatus="expired" />);
+    expect(screen.getByText("Akan dikembalikan")).toBeInTheDocument();
+    rerender(<PaymentBadge method="online" status="paid" orderStatus="completed" />);
+    expect(screen.getByText("Lunas")).toBeInTheDocument();
+    rerender(<PaymentBadge method="online" status="refunded" orderStatus="cancelled" />);
+    expect(screen.getByText("Dikembalikan")).toBeInTheDocument();
+  });
 });
 
 describe("ErrorSummary", () => {

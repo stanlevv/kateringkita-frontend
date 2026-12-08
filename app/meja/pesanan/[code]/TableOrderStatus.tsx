@@ -42,7 +42,7 @@ const STATUS_TEXT: Record<string, { title: string; body: string }> = {
   expired: { title: "Waktu bayar habis", body: "Pesanan dibatalkan karena belum dibayar. Silakan pesan lagi." },
   cancelled: {
     title: "Pesanan dibatalkan",
-    body: "Pesanan ini dibatalkan toko. Bila sudah membayar, hubungi kasir untuk pengembalian dana.",
+    body: "Pesanan ini dibatalkan toko.",
   },
 };
 // 125 -> "02:05" (menit:detik).
@@ -153,6 +153,14 @@ export function TableOrderStatus({ code }: { code: string }) {
       : { title: "Menunggu pembayaran", body: "Selesaikan pembayaran agar pesanan diteruskan ke dapur." }
     : STATUS_TEXT[order.status];
   const failed = order.status === "expired" || order.status === "cancelled";
+  // Pesanan batal yang sudah dibayar: dananya dikembalikan otomatis (e-wallet/QRIS) atau oleh admin.
+  const refundText = !failed
+    ? null
+    : order.payment_status === "refunded"
+      ? "Dana sudah dikembalikan."
+      : order.payment_status === "paid"
+        ? "Dana sedang dikembalikan. Bila belum masuk dalam 1x24 jam, hubungi kasir."
+        : null;
   const StatusIcon = failed
     ? CircleX
     : order.status === "completed"
@@ -186,6 +194,7 @@ export function TableOrderStatus({ code }: { code: string }) {
         </span>
         <h1 className="font-display text-2xl font-bold">{statusText.title}</h1>
         <p className={failed ? "text-danger" : "text-ink/80"}>{statusText.body}</p>
+        {refundText && <p className="font-semibold text-ink">{refundText}</p>}
         {awaitingPayment && secondsLeft !== null && secondsLeft > 0 && !justPaid && (
           <p className="font-mono text-lg font-bold">Bayar dalam {formatCountdown(secondsLeft)}</p>
         )}

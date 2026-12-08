@@ -8,6 +8,10 @@ export const REPORTER_LABELS = { customer: "Pembeli", merchant: "Penjual" } as c
 /** Pengganti nama pelapor bila akunnya sudah dihapus (backend mengirim `reporter_name: null`). */
 export const DELETED_REPORTER_NAME = "(akun dihapus)";
 
+/** Panjang catatan penyelesaian laporan, sama dengan backend. */
+export const RESOLVE_NOTE_MIN = 5;
+export const RESOLVE_NOTE_MAX = 500;
+
 /**
  * Memeriksa id laporan di URL: bilangan bulat positif, tanpa huruf atau tanda lain.
  * Backend tetap penentu laporan itu ada atau tidak.

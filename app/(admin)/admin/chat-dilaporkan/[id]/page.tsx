@@ -1,10 +1,11 @@
-// Halaman /admin/chat-dilaporkan/<id>: satu laporan chat beserta seluruh riwayat pesannya. Hanya baca, tanpa kotak
-// ketik. Server component: mengambil GET /admin/chat-reports/<id>. Id tidak valid atau laporan tidak ada memanggil
+// Halaman /admin/chat-dilaporkan/<id>: satu laporan chat beserta seluruh riwayat pesannya. Isi chat hanya dibaca,
+// tanpa kotak ketik; admin bisa menyelesaikan laporannya dengan catatan untuk pelapor. Server component: mengambil GET /admin/chat-reports/<id>. Id tidak valid atau laporan tidak ada memanggil
 // notFound(). Semua tingkat admin boleh membuka halaman ini. Membukanya menandai laporan sudah dibuka di backend, jadi
 // RefreshOnOpen memuat ulang layout agar lencana "Chat dilaporkan" di menu ikut berkurang.
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LoadError } from "@/app/components/LoadError";
+import { ResolveReportDialog } from "@/app/(admin)/admin/chat-dilaporkan/components/ResolveReportDialog";
 import { RefreshOnOpen } from "@/app/(admin)/admin/components/RefreshOnOpen";
 import { PageHeader } from "@/app/components/shell/PageHeader";
 import { cx, focusRing } from "@/app/components/ui/cx";
@@ -56,6 +57,18 @@ export default async function ChatReportDetailPage({ params }: { params: Promise
             {formatDate(report.created_at)} {formatTime(report.created_at)}
           </p>
           <p className="whitespace-pre-wrap break-words text-ink">{report.reason}</p>
+          {report.resolved_at ? (
+            <div className="mt-2 flex flex-col gap-1 rounded-md bg-success-bg p-3">
+              <p className="text-sm font-medium text-success">
+                Selesai · {formatDate(report.resolved_at)} {formatTime(report.resolved_at)}
+              </p>
+              <p className="whitespace-pre-wrap break-words text-ink">{report.resolution_note}</p>
+            </div>
+          ) : (
+            <div className="mt-2">
+              <ResolveReportDialog reportId={report.id} />
+            </div>
+          )}
         </section>
         {report.messages.length === 0 ? (
           <p className="text-ink-muted">Belum ada pesan di chat ini.</p>
