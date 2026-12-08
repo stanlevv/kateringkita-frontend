@@ -37,7 +37,11 @@ export function Tabs({
     document.getElementById(`tab-${nextTab.id}`)?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-line">
+    <div
+      role="tablist"
+      aria-label={label}
+      className="flex gap-1 overflow-x-auto border-b border-line admin:w-fit admin:max-w-full admin:rounded-lg admin:border-0 admin:bg-subtle admin:p-1"
+    >
       {tabs.map((tab, i) => {
         const selected = tab.id === value;
         return (
@@ -51,9 +55,11 @@ export function Tabs({
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => moveFocus(event, i)}
             className={cx(
-              "inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-4 font-medium",
+              "inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b-2 px-4 font-medium admin:min-h-10 admin:rounded-md admin:border-0 admin:px-3 admin:text-sm",
               focusRing,
-              selected ? "border-primary text-primary" : "border-transparent text-ink-muted hover:text-ink",
+              selected
+                ? "border-primary text-primary admin:bg-surface admin:text-ink admin:shadow-xs"
+                : "border-transparent text-ink-muted hover:text-ink",
             )}
           >
             {tab.label}

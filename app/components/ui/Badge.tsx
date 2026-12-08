@@ -14,7 +14,12 @@ import { toneClass } from "./tone";
  */
 export function Badge({ tone, icon: Icon, children }: { tone: Tone; icon: LucideIcon; children: ReactNode }) {
   return (
-    <span className={cx("inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium", toneClass[tone])}>
+    <span
+      className={cx(
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium admin:rounded-full admin:px-2.5 admin:py-0.5 admin:text-xs",
+        toneClass[tone],
+      )}
+    >
       <Icon aria-hidden className="size-4" />
       {children}
     </span>
