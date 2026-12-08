@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BadgeCheck, Banknote, ChevronRight, LifeBuoy, MessageCircle, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { focusRing } from "@/app/components/ui/cx";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/shadcn/card";
 import type { AdminQueues } from "@/types/admin";
 
 // Gaya tautan pembungkus ubin (dengan cincin fokus keyboard), sama dengan ubin penjual di SummaryCards.

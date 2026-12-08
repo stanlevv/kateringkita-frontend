@@ -4,9 +4,9 @@
 // Server component: hanya menampilkan data yang dikirim halaman.
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { buttonVariants } from "@/app/components/shadcn/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/app/components/shadcn/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/app/components/shadcn/table";
 import { focusRing } from "@/app/components/ui/cx";
 import { actionLabel, targetLabel } from "@/services/admin-log.service";
 import type { AdminSummary, AdminOrderStatus } from "@/types/admin";

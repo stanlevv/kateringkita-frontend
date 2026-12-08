@@ -8,5 +8,13 @@ import { cx } from "./cx";
  * @returns elemen `div`
  */
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...rest} className={cx("rounded-lg border border-line bg-surface p-4", className)} />;
+  return (
+    <div
+      {...rest}
+      className={cx(
+        "rounded-lg border border-line bg-surface p-4 admin:rounded-xl admin:shadow-[0_1px_2px_rgb(38_32_23/.04)]",
+        className,
+      )}
+    />
+  );
 }

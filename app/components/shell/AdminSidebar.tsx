@@ -16,8 +16,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { Separator } from "@/components/ui/separator";
+} from "@/app/components/shadcn/sidebar";
+import { Separator } from "@/app/components/shadcn/separator";
 import { canAccessPage, LEVEL_LABELS, type AdminLevel } from "@/lib/admin-level";
 import type { AdminQueues } from "@/types/admin";
 import { AccountMenu } from "./AccountMenu";

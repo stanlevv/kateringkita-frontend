@@ -9,8 +9,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { AdminHeader, AdminSidebar } from "@/app/components/shell/AdminSidebar";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarInset, SidebarProvider } from "@/app/components/shadcn/sidebar";
+import { TooltipProvider } from "@/app/components/shadcn/tooltip";
 import { Toaster } from "@/app/components/ui/Toast";
 import { getAdminQueues } from "@/services/admin-queue.service";
 import { requireAdmin } from "@/services/auth.service";

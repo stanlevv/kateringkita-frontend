@@ -4,7 +4,7 @@ import { cx, focusRing } from "./cx";
 
 // Gaya bersama; bingkai merah otomatis saat `aria-invalid=true` (dipasang Field bila ada galat).
 const baseClass =
-  "w-full rounded-md border border-line-strong bg-surface px-3 text-ink placeholder:text-ink-muted aria-[invalid=true]:border-danger disabled:bg-subtle disabled:text-ink-muted";
+  "w-full rounded-md border border-line-strong bg-surface px-3 admin:border-line admin:shadow-xs text-ink placeholder:text-ink-muted aria-[invalid=true]:border-danger disabled:bg-subtle disabled:text-ink-muted";
 
 /**
  * Kotak isian satu baris setinggi 44 px.

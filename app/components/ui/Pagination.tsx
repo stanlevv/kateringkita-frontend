@@ -6,7 +6,7 @@ import { cx, focusRing } from "./cx";
 
 // Gaya tombol halaman (dipakai tautan aktif dan versi nonaktifnya).
 const linkClass = cx(
-  "inline-flex min-h-11 items-center gap-1 rounded-md border border-line-strong bg-surface px-3 text-ink",
+  "inline-flex min-h-11 items-center gap-1 rounded-md border border-line-strong bg-surface px-3 text-ink admin:border-line admin:shadow-xs admin:text-sm",
   focusRing,
 );
 

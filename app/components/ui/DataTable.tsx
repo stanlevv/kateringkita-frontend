@@ -46,7 +46,7 @@ export function DataTable<T>({
   caption: string;
 }) {
   return (
-    <div className="max-w-full overflow-x-auto rounded-lg border border-line">
+    <div className="max-w-full overflow-x-auto rounded-lg border border-line admin:rounded-xl admin:bg-surface admin:shadow-[0_1px_2px_rgb(38_32_23/.04)]">
       <table className="w-full border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -56,7 +56,7 @@ export function DataTable<T>({
                 key={column.key}
                 scope="col"
                 className={cx(
-                  "sticky top-0 bg-subtle px-4 py-3 font-medium text-ink-muted",
+                  "sticky top-0 bg-subtle px-4 py-3 font-medium text-ink-muted admin:bg-surface admin:text-ink admin:border-b admin:border-line",
                   column.align === "right" && "text-right",
                 )}
               >
