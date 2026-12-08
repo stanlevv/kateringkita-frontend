@@ -73,7 +73,7 @@ export function QueueTiles({ queues }: { queues: AdminQueues | null }) {
                     href={href}
                     className={`flex min-h-12 items-center gap-3 px-4 text-sm hover:bg-subtle ${focusRing}`}
                   >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-subtle">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
                       <Icon aria-hidden className="size-4" />
                     </span>
                     <span className="flex flex-1 flex-col py-2">
@@ -81,7 +81,7 @@ export function QueueTiles({ queues }: { queues: AdminQueues | null }) {
                       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
                     </span>
                     <span
-                      className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${value ? "bg-accent text-ink" : "bg-subtle text-muted-foreground"}`}
+                      className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${value ? "bg-primary-soft text-primary" : "bg-subtle text-muted-foreground"}`}
                     >
                       {value}
                     </span>
