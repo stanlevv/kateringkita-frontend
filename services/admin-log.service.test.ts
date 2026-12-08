@@ -12,6 +12,17 @@ describe("label log", () => {
     expect(actionLabel("ticket.close")).toBe("Tutup tiket bantuan");
     expect(actionLabel("promo.archive")).toBe("Arsipkan promo");
     expect(actionLabel("banner.restore")).toBe("Pulihkan banner");
+    // Aksi audit yang dicatat backend (admin, pembeli, hasil AI, moderasi, pengumuman, pengaturan) tidak tampil mentah.
+    for (const code of [
+      "admin.create",
+      "customer.create",
+      "ai_result.verify",
+      "menu.photo_remove",
+      "notification.broadcast",
+      "settings.cs_whatsapp",
+      "settings.maintenance",
+    ])
+      expect(actionLabel(code)).not.toBe(code);
     expect(actionLabel("banner.update")).toBe("Ubah banner");
     expect(actionLabel("popup.archive")).toBe("Arsipkan pop-up");
     expect(actionLabel("banner.create")).toBe("Tambah banner");
