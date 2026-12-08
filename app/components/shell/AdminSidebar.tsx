@@ -4,7 +4,7 @@
 // Menu, penyaringan per tingkat admin, dan lencana antrean sama dengan NavList (sumber: ADMIN_NAV).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChefHat, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -18,9 +18,10 @@ import {
   SidebarTrigger,
 } from "@/app/components/shadcn/sidebar";
 import { Separator } from "@/app/components/shadcn/separator";
-import { canAccessPage, LEVEL_LABELS, type AdminLevel } from "@/lib/admin-level";
+import { canAccessPage } from "@/lib/admin-level";
 import type { AdminQueues } from "@/types/admin";
 import { AccountMenu } from "./AccountMenu";
+import { LogoMark } from "./Brand";
 import { BADGE_SR_LABEL } from "./NavList";
 import { ADMIN_NAV, type NavItem } from "./nav";
 
@@ -50,19 +51,18 @@ export function AdminSidebar({ level, queues }: { level: unknown; queues: AdminQ
     ai_results_pending: queues?.ai_results_pending ?? 0,
     payouts: (queues?.payouts_pending ?? 0) + (queues?.refunds_pending ?? 0),
   };
-  const levelLabel = LEVEL_LABELS[level as AdminLevel] ?? "Admin";
   return (
     <Sidebar variant="inset" collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<Link href="/admin" />}>
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-surface">
-                <ChefHat aria-hidden className="size-4" />
+              {/* Logo dan nama sama dengan Brand di panel penjual. */}
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-br from-accent to-accent-light text-surface shadow-[0_6px_14px_-6px_rgb(255_107_53/.7)]">
+                <LogoMark className="size-5" />
               </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-semibold">KateringKita</span>
-                <span className="text-xs text-muted-foreground">{levelLabel} admin</span>
+              <span className="font-display text-lg font-extrabold tracking-tight text-ink">
+                Katering<span className="text-primary">Kita</span>
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>
