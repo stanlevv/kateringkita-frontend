@@ -46,6 +46,7 @@ const FIXED_ACTION_LABELS: Record<string, string> = {
   "ai.delete": "Hapus penyedia AI",
   "payout.create": "Catat pencairan dana",
   "refund.mark": "Tandai dana dikembalikan",
+  "chat_report.resolve": "Selesaikan laporan chat",
   "ticket.reply": "Balas tiket bantuan",
   "ticket.close": "Tutup tiket bantuan",
 };

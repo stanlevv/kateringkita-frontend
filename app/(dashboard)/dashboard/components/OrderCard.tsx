@@ -145,7 +145,7 @@ export function OrderCard({
           <span className="font-semibold">{order.customer_name}</span>{" "}
           {order.customer_phone && <span className="text-ink-muted">· {formatPhone(order.customer_phone)}</span>}
         </p>
-        <PaymentBadge method={order.payment_method} status={order.payment_status} />
+        <PaymentBadge method={order.payment_method} status={order.payment_status} orderStatus={order.status} />
       </div>
 
       <ul className="flex flex-col gap-1 text-ink">

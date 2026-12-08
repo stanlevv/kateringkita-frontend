@@ -48,7 +48,9 @@ const COLUMNS: Column<MerchantOrder>[] = [
   {
     key: "bayar",
     header: "Pembayaran",
-    cell: (order) => <PaymentBadge method={order.payment_method} status={order.payment_status} />,
+    cell: (order) => (
+      <PaymentBadge method={order.payment_method} status={order.payment_status} orderStatus={order.status} />
+    ),
   },
   { key: "status", header: "Status", cell: (order) => <StatusBadge order={order} /> },
 ];
@@ -189,7 +191,11 @@ export function OrderTable({ rows, total, loadFailed }: { rows: MerchantOrder[];
                     <StatusBadge order={order} />
                     <span className="font-mono font-semibold text-ink">{formatRupiah(order.total)}</span>
                   </span>
-                  <PaymentBadge method={order.payment_method} status={order.payment_status} />
+                  <PaymentBadge
+                    method={order.payment_method}
+                    status={order.payment_status}
+                    orderStatus={order.status}
+                  />
                 </Link>
               </li>
             ))}

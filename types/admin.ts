@@ -225,7 +225,8 @@ export type TicketDetail = Omit<TicketSummary, "last_message_preview" | "custome
 
 /**
  * Satu laporan chat pesanan di daftar admin. `reporter_role` = pihak yang melapor; `reporter_name` null bila akun
- * pelapor sudah dihapus; `reviewed_at` null bila detailnya belum pernah dibuka admin.
+ * pelapor sudah dihapus; `reviewed_at` null bila detailnya belum pernah dibuka admin; `resolved_at` dan
+ * `resolution_note` null bila laporan belum diselesaikan admin.
  */
 export type ChatReportSummary = {
   id: number;
@@ -235,6 +236,8 @@ export type ChatReportSummary = {
   reason: string;
   created_at: string;
   reviewed_at: string | null;
+  resolved_at: string | null;
+  resolution_note: string | null;
 };
 
 /** Detail laporan chat: ringkasan ditambah seluruh riwayat pesan chat pesanan itu (urut id naik). */

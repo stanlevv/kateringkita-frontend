@@ -122,7 +122,7 @@ export function OrderDetail({ order, showActions = true }: { order: MerchantOrde
     <div className="flex flex-col gap-6 text-sm text-ink">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge order={order} />
-        <PaymentBadge method={order.payment_method} status={order.payment_status} />
+        <PaymentBadge method={order.payment_method} status={order.payment_status} orderStatus={order.status} />
       </div>
 
       <Section title="Pemesan">

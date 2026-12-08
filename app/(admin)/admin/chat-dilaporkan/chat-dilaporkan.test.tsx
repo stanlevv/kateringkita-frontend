@@ -37,6 +37,8 @@ const report = (overrides: Partial<ChatReportSummary> = {}): ChatReportSummary =
   reason: "Pembeli mengirim kata kasar berulang kali",
   created_at: "2026-11-24T03:05:00.000Z",
   reviewed_at: null,
+  resolved_at: null,
+  resolution_note: null,
   ...overrides,
 });
 const detail: ChatReportDetail = {
@@ -91,6 +93,20 @@ describe("/admin/chat-dilaporkan daftar", () => {
     expect(screen.getByRole("link", { name: /KK-20261124-CD34/ })).not.toHaveTextContent("Belum dibuka");
   });
 
+  it("label Selesai hanya untuk laporan yang sudah diselesaikan", async () => {
+    const resolved = report({
+      id: 13,
+      order_code: "KK-20261124-CD34",
+      reviewed_at: "2026-11-24T04:00:00.000Z",
+      resolved_at: "2026-11-24T05:00:00.000Z",
+      resolution_note: "Sudah ditegur",
+    });
+    adminFetch.mockResolvedValue(ok([report(), resolved], { page: 1, limit: 20, total: 2 }));
+    render(await ChatReportsPage({ searchParams: Promise.resolve({}) }));
+    expect(screen.getByRole("link", { name: /KK-20261124-CD34/ })).toHaveTextContent("Selesai");
+    expect(screen.getByRole("link", { name: /KK-20261124-AB12/ })).not.toHaveTextContent("Selesai");
+  });
+
   it("tautan detail tanpa prefetch (membuka detail menandai laporan sudah dibuka)", async () => {
     adminFetch.mockResolvedValue(ok([report()], { page: 1, limit: 20, total: 1 }));
     render(await ChatReportsPage({ searchParams: Promise.resolve({}) }));
@@ -141,6 +157,16 @@ describe("/admin/chat-dilaporkan/<id> baca", () => {
     expect(items[0]).toHaveTextContent("Halo, pesanan saya sudah jadi?");
     expect(items[1]).toHaveTextContent("Sebentar ya kak");
     expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.getByRole("button", { name: "Selesaikan laporan" })).toBeInTheDocument();
+  });
+
+  it("laporan sudah selesai: catatan tampil, tanpa tombol selesaikan", async () => {
+    adminFetch.mockResolvedValue(
+      ok({ ...detail, resolved_at: "2026-11-24T05:00:00.000Z", resolution_note: "Penjual sudah ditegur." }),
+    );
+    await renderDetail("12");
+    expect(screen.getByText("Penjual sudah ditegur.")).toBeInTheDocument();
+    expect(screen.getByText(/^Selesai/)).toBeInTheDocument();
     expect(screen.queryByRole("button")).toBeNull();
   });
 

@@ -69,4 +69,27 @@ describe("status pesanan meja", () => {
     expect(await screen.findByText("Selamat menikmati")).toBeInTheDocument();
     for (const stepNumber of ["1", "2", "3", "4", "5"]) expect(screen.queryByText(stepNumber)).not.toBeInTheDocument();
   });
+
+  it.each([
+    ["paid", "Dana sedang dikembalikan. Bila belum masuk dalam 1x24 jam, hubungi kasir."],
+    ["refunded", "Dana sudah dikembalikan."],
+  ] as const)("dibatalkan setelah bayar (%s): status pengembalian dana tampil", async (paymentStatus, text) => {
+    localStorage.setItem("kk-tamu:KK-1", JSON.stringify({ tamu: "tamu-1", meja: "t0k3n" }));
+    getTableOrderStatus.mockResolvedValueOnce({
+      data: buildOrder({ status: "cancelled", payment_status: paymentStatus, payment_url: null }),
+    });
+    render(<TableOrderStatus code="KK-1" />);
+    expect(await screen.findByText("Pesanan dibatalkan")).toBeInTheDocument();
+    expect(screen.getByText(text)).toBeInTheDocument();
+  });
+
+  it("dibatalkan sebelum bayar: tidak ada teks pengembalian dana", async () => {
+    localStorage.setItem("kk-tamu:KK-1", JSON.stringify({ tamu: "tamu-1", meja: "t0k3n" }));
+    getTableOrderStatus.mockResolvedValueOnce({
+      data: buildOrder({ status: "expired", payment_status: "unpaid", payment_url: null }),
+    });
+    render(<TableOrderStatus code="KK-1" />);
+    expect(await screen.findByText("Waktu bayar habis")).toBeInTheDocument();
+    expect(screen.queryByText(/Dana/)).not.toBeInTheDocument();
+  });
 });
