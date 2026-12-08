@@ -18,3 +18,18 @@ afterEach(() => cleanup());
 
 // Animasi Motion selesai seketika di tes, jadi kartu yang keluar tidak tertahan di DOM.
 MotionGlobalConfig.skipAnimations = true;
+
+// jsdom tidak punya matchMedia; sidebar shadcn (hooks/use-mobile.ts) memanggilnya. Bawaan: bukan ponsel.
+if (!window.matchMedia) {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
+}

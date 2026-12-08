@@ -1,19 +1,19 @@
 // Layout panel admin: membungkus /admin dan semua halaman di bawahnya dengan sidebar, header, dan area konten.
 // Layout = file khusus Next.js yang membungkus semua halaman di folder ini. Ini server component (tanpa "use client"):
 // dijalankan di server, jadi boleh membaca sesi dan cookie langsung.
-// Data: sesi admin (requireAdmin di services/auth.service.ts), cookie kk-sidebar (sidebar lebar atau ringkas), dan
+// Data: sesi admin (requireAdmin di services/auth.service.ts), cookie sidebar_state (milik shadcn Sidebar), dan
 // hitungan antrean untuk lencana menu (GET /admin/queues). Layout tidak dijalankan ulang saat navigasi klien, jadi
 // angka lencana diperbarui saat muat penuh atau router.refresh() (dipanggil sesudah aksi admin).
 // Peran admin: super boleh membuka semua menu; ops dan support tidak melihat menu khusus super (keuangan, pencairan,
 // AI, kelola admin, server). Menu disaring di lib/admin-level.ts; backend tetap memeriksa hak akses setiap permintaan.
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Header } from "@/app/components/shell/Header";
-import { Sidebar } from "@/app/components/shell/Sidebar";
+import { AdminHeader, AdminSidebar } from "@/app/components/shell/AdminSidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/app/components/ui/Toast";
 import { getAdminQueues } from "@/services/admin-queue.service";
 import { requireAdmin } from "@/services/auth.service";
-import { SIDEBAR_COOKIE, parseSidebarMode } from "@/lib/shell";
 import { ForcedPasswordChange } from "./components/ForcedPasswordChange";
 
 // metadata = judul tab browser; robots mencegah panel admin muncul di mesin pencari.
@@ -37,31 +37,20 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       >
         Lewati ke konten
       </a>
-      <div className="flex min-h-dvh bg-canvas text-ink">
-        <Sidebar
-          admin
-          level={user.admin_level}
-          store={null}
-          badge={0}
-          queues={queues}
-          mode={parseSidebarMode(cookieStore.get(SIDEBAR_COOKIE)?.value)}
-        />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Header
-            admin
-            level={user.admin_level}
-            userName={String(user.full_name ?? "Admin")}
-            merchantName="Admin"
-            store={null}
-            badge={0}
-            queues={queues}
-          />
-          {/* Akun dengan sandi sementara wajib ganti sandi dulu; backend juga menolak /admin/* sampai sandinya diganti */}
-          <main id="konten" tabIndex={-1} className="flex-1 p-4 md:p-6">
-            {user.must_change_password ? <ForcedPasswordChange /> : children}
-          </main>
-        </div>
-      </div>
+      {/* Tampilan shadcn/ui (Opsi A): sidebar inset; .kk-admin membatasi warna border bawaan shadcn ke panel ini. */}
+      <TooltipProvider>
+        <SidebarProvider
+          defaultOpen={cookieStore.get("sidebar_state")?.value !== "false"}
+          className="kk-admin text-ink"
+        >
+          <AdminSidebar level={user.admin_level} queues={queues} />
+          <SidebarInset id="konten" tabIndex={-1}>
+            <AdminHeader level={user.admin_level} userName={String(user.full_name ?? "Admin")} />
+            {/* Akun dengan sandi sementara wajib ganti sandi dulu; backend juga menolak /admin/* sampai sandinya diganti */}
+            <div className="flex-1 p-4 md:p-6">{user.must_change_password ? <ForcedPasswordChange /> : children}</div>
+          </SidebarInset>
+        </SidebarProvider>
+      </TooltipProvider>
       <Toaster />
     </>
   );
