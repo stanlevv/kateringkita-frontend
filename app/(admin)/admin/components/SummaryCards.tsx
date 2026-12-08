@@ -1,19 +1,19 @@
-// Komponen SummaryCards: isi halaman /admin (ringkasan): jumlah pesanan hari ini per status, omzet, pesanan tertahan
-// yang hampir kedaluwarsa, ubin jumlah penjual per status (menaut ke daftar terkait), dan aksi admin terakhir.
+// Komponen SummaryCards: isi halaman /admin (Dashboard) gaya shadcn (Opsi A FigCraft "30 Usulan"): empat kartu KPI
+// (pesanan hari ini per status, omzet, pesanan tertahan, penjual per status yang menaut ke daftar terkait), lalu
+// antrean "Perlu tindakan" (dikirim halaman lewat `queue`) di samping tabel aksi admin terakhir.
 // Server component: hanya menampilkan data yang dikirim halaman.
 import Link from "next/link";
-import { Banknote, CheckCircle2, ChevronRight, PauseCircle, Store, Timer, Wrench } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Badge } from "@/app/components/ui/Badge";
-import { Card } from "@/app/components/ui/Card";
+import { ChevronRight } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { focusRing } from "@/app/components/ui/cx";
-import { KpiCard } from "@/app/components/ui/KpiCard";
 import { actionLabel, targetLabel } from "@/services/admin-log.service";
 import type { AdminSummary, AdminOrderStatus } from "@/types/admin";
 import { formatTime, formatRupiah, formatDate } from "@/lib/format";
 import { statusView, type DisplayStatus } from "@/lib/order-status";
 
-// Urutan status pesanan yang ditampilkan, dipasangkan dengan status tampilan di lib/order-status.ts.
+// Status pesanan backend dipetakan ke status tampilan bersama (label sama dengan layar pesanan).
 const ORDER_STATUSES: [AdminOrderStatus, DisplayStatus][] = [
   ["holding", "menunggu-konfirmasi"],
   ["confirmed", "confirmed"],
@@ -24,103 +24,124 @@ const ORDER_STATUSES: [AdminOrderStatus, DisplayStatus][] = [
   ["expired", "expired"],
 ];
 
-// Ubin jumlah penjual: kunci data, label, tujuan tautan, dan ikon. Penjual menunggu verifikasi tidak di sini karena
-// sudah tampil di ubin "Perlu tindakan" (QueueTiles) dengan angka dan tautan yang sama.
-const MERCHANT_TILES: { key: keyof AdminSummary["merchants"]; label: string; href: string; icon: LucideIcon }[] = [
-  { key: "needs_fix", label: "Perlu perbaikan", href: "/admin/verifikasi", icon: Wrench },
-  { key: "verified", label: "Aktif", href: "/admin/penjual?status=verified", icon: CheckCircle2 },
-  { key: "suspended", label: "Ditangguhkan", href: "/admin/penjual?status=suspended", icon: PauseCircle },
-  { key: "open_now", label: "Buka sekarang", href: "/admin/penjual?status=verified&open=1", icon: Store },
+// Jumlah penjual per status; tiap baris menaut ke daftar yang sudah tersaring. Antrean "menunggu" ada di Perlu tindakan.
+const MERCHANT_LINKS: { key: keyof AdminSummary["merchants"]; label: string; href: string }[] = [
+  { key: "needs_fix", label: "Perlu perbaikan", href: "/admin/verifikasi" },
+  { key: "verified", label: "Aktif", href: "/admin/penjual?status=verified" },
+  { key: "suspended", label: "Ditangguhkan", href: "/admin/penjual?status=suspended" },
+  { key: "open_now", label: "Buka sekarang", href: "/admin/penjual?status=verified&open=1" },
 ];
 
-// Gaya tautan pembungkus ubin (dengan cincin fokus keyboard).
-const TILE_LINK_CLASS = `block rounded-lg ${focusRing}`;
+/** Kartu KPI: label kecil, angka besar, dan isi tambahan di bawahnya. */
+function Kpi({ label, value, children }: { label: string; value: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <Card size="sm">
+      <CardContent className="flex flex-col gap-1.5">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        <span className="font-mono text-2xl font-semibold tracking-tight">{value}</span>
+        {children}
+      </CardContent>
+    </Card>
+  );
+}
 
 /**
- * Kartu ringkasan platform hari ini (WIB).
+ * Isi Dashboard admin hari ini (WIB).
  * @param props.data ringkasan dari backend (GET /admin/summary)
- * @returns tiga bagian: pesanan hari ini dan KPI, ubin penjual, aksi admin terakhir
+ * @param props.queue bagian "Perlu tindakan" (QueueTiles), ditaruh di kiri tabel log
+ * @returns baris KPI lalu baris antrean + aksi admin terakhir
  */
-export function SummaryCards({ data }: { data: AdminSummary }) {
+export function SummaryCards({ data, queue }: { data: AdminSummary; queue?: React.ReactNode }) {
+  const totalOrders = ORDER_STATUSES.reduce((sum, [key]) => sum + data.orders_today[key], 0);
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <section aria-label="Pesanan hari ini">
-          <Card>
-            <h2 className="text-lg font-semibold text-ink">Pesanan hari ini</h2>
-            <ul className="mt-3 flex flex-col gap-2">
-              {ORDER_STATUSES.map(([key, displayStatus]) => {
-                const view = statusView[displayStatus];
-                return (
-                  <li key={key} className="flex items-center justify-between gap-3">
-                    <Badge tone={view.tone} icon={view.icon}>
-                      {view.label}
-                    </Badge>
-                    <span className="font-mono text-lg font-semibold text-ink">{data.orders_today[key]}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </Card>
-        </section>
-        <div className="flex flex-col gap-4">
-          <KpiCard
-            icon={Banknote}
-            label="Omzet hari ini"
-            value={formatRupiah(data.revenue_today)}
-            hint="Pesanan selesai dari semua toko"
-          />
-          <KpiCard
-            icon={Timer}
-            label="Pesanan tertahan"
-            value={data.holding_expiring_soon}
-            hint="Segera kedaluwarsa, kurang dari 1 menit lagi"
-          />
-        </div>
-      </div>
-
-      <section aria-label="Penjual">
-        <h2 className="mb-3 text-lg font-semibold text-ink">Penjual</h2>
-        <ul className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-          {MERCHANT_TILES.map(({ key, label, href, icon }) => (
-            <li key={key}>
-              <Link href={href} className={TILE_LINK_CLASS}>
-                <KpiCard icon={icon} label={label} value={data.merchants[key]} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-label="Aksi admin terakhir">
-        <Card>
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-ink">Aksi admin terakhir</h2>
-            <Link
-              href="/admin/log"
-              className={`inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-medium text-primary ${focusRing}`}
-            >
-              Lihat semua log
-              <ChevronRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-          {data.recent_logs.length === 0 ? (
-            <p className="mt-3 text-ink-muted">Belum ada aksi admin.</p>
-          ) : (
-            <ul className="mt-3 flex flex-col divide-y divide-line">
-              {data.recent_logs.map((log) => (
-                <li key={log.id} className="py-2">
-                  <p className="font-medium text-ink">{actionLabel(log.action)}</p>
-                  <p className="text-sm text-ink-muted">{targetLabel(log.target_type, log.target_id)}</p>
-                  <p className="text-sm text-ink-muted">
-                    {log.admin_name} · {formatDate(log.created_at)}, {formatTime(log.created_at)} WIB
-                  </p>
+          <Kpi label="Pesanan hari ini" value={totalOrders}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-muted-foreground">
+              {ORDER_STATUSES.map(([key, displayStatus]) => (
+                <li key={key} className="flex justify-between gap-2">
+                  <span>{statusView[displayStatus].label}</span>
+                  <span className="font-mono text-ink">{data.orders_today[key]}</span>
                 </li>
               ))}
             </ul>
-          )}
+          </Kpi>
+        </section>
+        <Kpi label="Omzet hari ini" value={formatRupiah(data.revenue_today)}>
+          <span className="text-xs text-muted-foreground">Pesanan selesai dari semua toko</span>
+        </Kpi>
+        <Card size="sm">
+          <CardContent className="flex flex-col gap-1.5">
+            <span className="text-sm text-muted-foreground">Pesanan tertahan</span>
+            <span className="font-mono text-2xl font-semibold tracking-tight">{data.holding_expiring_soon}</span>
+            <span className="text-xs text-muted-foreground">Segera kedaluwarsa, kurang dari 1 menit lagi</span>
+          </CardContent>
         </Card>
-      </section>
+        <section aria-label="Penjual">
+          <Kpi label="Penjual aktif" value={data.merchants.verified}>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs">
+              {MERCHANT_LINKS.map(({ key, label, href }) => (
+                <li key={key}>
+                  <Link
+                    href={href}
+                    className={`flex justify-between gap-2 rounded text-muted-foreground hover:text-ink ${focusRing}`}
+                  >
+                    <span>{label}</span>
+                    <span className="font-mono text-ink">{data.merchants[key]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Kpi>
+        </section>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-[420px_minmax(0,1fr)]">
+        {queue && <div>{queue}</div>}
+        <section aria-label="Aksi admin terakhir" className={queue ? "" : "lg:col-span-2"}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Aksi admin terakhir</CardTitle>
+              <CardDescription>{data.recent_logs.length} aksi terbaru</CardDescription>
+              <CardAction>
+                <Link href="/admin/log" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                  Lihat semua log
+                  <ChevronRight aria-hidden />
+                </Link>
+              </CardAction>
+            </CardHeader>
+            <CardContent>
+              {data.recent_logs.length === 0 ? (
+                <p className="text-muted-foreground">Belum ada aksi admin.</p>
+              ) : (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Waktu (WIB)</TableHead>
+                      <TableHead>Admin</TableHead>
+                      <TableHead>Aksi</TableHead>
+                      <TableHead>Target</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {data.recent_logs.map((log) => (
+                      <TableRow key={log.id}>
+                        <TableCell className="font-mono text-muted-foreground">
+                          {formatDate(log.created_at)}, {formatTime(log.created_at)}
+                        </TableCell>
+                        <TableCell>{log.admin_name}</TableCell>
+                        <TableCell>{actionLabel(log.action)}</TableCell>
+                        <TableCell className="font-medium">{targetLabel(log.target_type, log.target_id)}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              )}
+            </CardContent>
+          </Card>
+        </section>
+      </div>
     </div>
   );
 }

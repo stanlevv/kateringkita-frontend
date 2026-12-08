@@ -4,7 +4,7 @@
 // Menu, penyaringan per tingkat admin, dan lencana antrean sama dengan NavList (sumber: ADMIN_NAV).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChefHat } from "lucide-react";
+import { ChefHat, ChevronRight } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -90,7 +90,7 @@ export function AdminSidebar({ level, queues }: { level: unknown; queues: AdminQ
                         <span>{item.label}</span>
                         {/* Lencana di dalam link supaya jumlahnya ikut dibacakan pembaca layar bersama nama menu. */}
                         {key && count > 0 && (
-                          <span className="ml-auto rounded-md bg-accent px-1.5 font-mono text-xs font-medium text-ink">
+                          <span className="ml-auto rounded-md bg-subtle px-1.5 font-mono text-xs font-medium text-ink">
                             <span aria-hidden>{count > 99 ? "99+" : count}</span>
                             <span className="sr-only">
                               {count} {BADGE_SR_LABEL[key]}
@@ -125,14 +125,12 @@ export function AdminHeader({ level, userName }: { level: unknown; userName: str
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
       <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+      <Separator orientation="vertical" className="mr-2 h-4! self-center!" />
       <p className="flex items-center gap-1.5 text-sm">
         <span className="text-muted-foreground">Admin</span>
         {current && (
           <>
-            <span aria-hidden className="text-muted-foreground">
-              /
-            </span>
+            <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />
             <span className="font-medium">{current.label}</span>
           </>
         )}

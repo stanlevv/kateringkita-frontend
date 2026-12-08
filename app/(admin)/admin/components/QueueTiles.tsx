@@ -1,15 +1,14 @@
-// Komponen QueueTiles: bagian "Perlu tindakan" di halaman /admin (Dashboard). Ubin hitungan antrean yang menunggu admin,
-// masing-masing menaut ke halaman antreannya dengan filter bawaannya.
+// Komponen QueueTiles: bagian "Perlu tindakan" di halaman /admin (Dashboard), kartu shadcn berisi daftar antrean yang
+// menunggu admin; tiap baris menaut ke halaman antreannya dengan filter bawaannya.
 // Server component: hanya menampilkan data yang dikirim halaman (GET /admin/queues).
 import Link from "next/link";
-import { BadgeCheck, Banknote, LifeBuoy, MessageCircle, ShieldCheck } from "lucide-react";
+import { BadgeCheck, Banknote, ChevronRight, LifeBuoy, MessageCircle, ShieldCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { focusRing } from "@/app/components/ui/cx";
-import { KpiCard } from "@/app/components/ui/KpiCard";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { AdminQueues } from "@/types/admin";
 
 // Gaya tautan pembungkus ubin (dengan cincin fokus keyboard), sama dengan ubin penjual di SummaryCards.
-const TILE_LINK_CLASS = `block rounded-lg ${focusRing}`;
 
 /**
  * Ubin "Perlu tindakan": hitungan antrean dengan tautan ke halaman antreannya. Ikon sama dengan menunya di nav.ts.
@@ -54,24 +53,46 @@ export function QueueTiles({ queues }: { queues: AdminQueues | null }) {
         },
       ]
     : [];
+  const shown = tiles.filter((tile) => tile.value !== null);
+  const total = shown.reduce((sum, tile) => sum + (tile.value ?? 0), 0);
   return (
     <section aria-label="Perlu tindakan">
-      <h2 className="mb-3 text-lg font-semibold text-ink">Perlu tindakan</h2>
-      {queues ? (
-        <ul className="grid grid-cols-2 gap-4 xl:grid-cols-5">
-          {tiles
-            .filter((tile) => tile.value !== null)
-            .map(({ label, href, icon, value, hint }) => (
-              <li key={href}>
-                <Link href={href} className={TILE_LINK_CLASS}>
-                  <KpiCard icon={icon} label={label} value={value} hint={hint} />
-                </Link>
-              </li>
-            ))}
-        </ul>
-      ) : (
-        <p className="text-ink-muted">Antrean belum bisa dimuat.</p>
-      )}
+      <Card>
+        <CardHeader className="border-b">
+          <CardTitle>
+            <h2>Perlu tindakan</h2>
+          </CardTitle>
+          <CardDescription>{queues ? `${total} item menunggu admin` : "Antrean belum bisa dimuat."}</CardDescription>
+        </CardHeader>
+        {queues && (
+          <CardContent className="px-0">
+            <ul className="divide-y">
+              {shown.map(({ label, href, icon: Icon, value, hint }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={`flex min-h-12 items-center gap-3 px-4 text-sm hover:bg-subtle ${focusRing}`}
+                  >
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-subtle">
+                      <Icon aria-hidden className="size-4" />
+                    </span>
+                    <span className="flex flex-1 flex-col py-2">
+                      <span className="font-medium">{label}</span>
+                      {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+                    </span>
+                    <span
+                      className={`rounded-md px-2 py-0.5 font-mono text-xs font-semibold ${value ? "bg-accent text-ink" : "bg-subtle text-muted-foreground"}`}
+                    >
+                      {value}
+                    </span>
+                    <ChevronRight aria-hidden className="size-4 text-muted-foreground" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        )}
+      </Card>
     </section>
   );
 }

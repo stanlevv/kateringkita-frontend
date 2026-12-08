@@ -44,7 +44,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           className="kk-admin text-ink"
         >
           <AdminSidebar level={user.admin_level} queues={queues} />
-          <SidebarInset id="konten" tabIndex={-1}>
+          <SidebarInset id="konten" tabIndex={-1} className="bg-surface md:peer-data-[variant=inset]:border">
             <AdminHeader level={user.admin_level} userName={String(user.full_name ?? "Admin")} />
             {/* Akun dengan sandi sementara wajib ganti sandi dulu; backend juga menolak /admin/* sampai sandinya diganti */}
             <div className="flex-1 p-4 md:p-6">{user.must_change_password ? <ForcedPasswordChange /> : children}</div>
