@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @import "../styles/kk-theme.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 /* Sidebar lebar hanya di layar ≥ 1280 px, kecuali penjual menciutkannya (data-sidebar="ringkas", disimpan di cookie).
    Di 768–1279 px sidebar selalu rail; label lengkap dibuka lewat drawer supaya konten tidak tergeser. */
@@ -53,5 +55,16 @@ body {
 @keyframes kk-latar-keluar {
   to {
     opacity: 0;
+  }
+}
+
+/* admin: = gaya khusus di dalam shell admin (.kk-admin); kit app/components/ui memakainya supaya panel admin
+   senada dengan komponen shadcn tanpa mengubah dashboard penjual. */
+@custom-variant admin (&:where(.kk-admin *));
+
+/* Border bawaan komponen shadcn hanya di dalam shell admin, supaya halaman lain tidak berubah. */
+@layer base {
+  .kk-admin * {
+    border-color: var(--color-line);
   }
 }

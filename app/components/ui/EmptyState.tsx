@@ -22,7 +22,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-line-strong px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-line-strong admin:rounded-xl admin:border-line px-6 py-12 text-center">
       <Icon aria-hidden className="size-10 text-ink-muted" />
       <h2 className="text-lg font-semibold text-ink">{title}</h2>
       <p className="max-w-sm text-ink-muted">{body}</p>

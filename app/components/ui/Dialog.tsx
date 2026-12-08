@@ -56,7 +56,7 @@ export function Dialog({
         onClose();
       }}
       className={cx(
-        "m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-line bg-surface p-0 text-ink backdrop:bg-ink/50",
+        "m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-line bg-surface p-0 text-ink backdrop:bg-ink/50 admin:rounded-xl admin:shadow-lg admin:backdrop:bg-ink/30",
         className,
       )}
     >

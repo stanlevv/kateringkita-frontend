@@ -13,7 +13,7 @@ import type { AdminQueues } from "@/types/admin";
 import { MERCHANT_NAV, ADMIN_NAV } from "./nav";
 
 /** Teks pembaca layar sesudah angka badge, per jenis badge (`badge` di nav.ts; `true` = "actions"). */
-const BADGE_SR_LABEL = {
+export const BADGE_SR_LABEL = {
   actions: "perlu tindakan",
   notifications: "belum dibaca",
   chats: "pesan chat belum dibaca",

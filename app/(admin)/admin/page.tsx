@@ -22,14 +22,17 @@ export default async function AdminPage() {
   return (
     <PageHeader title="Dashboard" description="Kondisi platform hari ini (WIB).">
       <div className="flex flex-col gap-6">
-        <QueueTiles queues={queues} />
+        {/* Ringkasan gagal dimuat: antrean tetap tampil sendiri di atas pesan galat. */}
         {response.ok && response.data ? (
-          <SummaryCards data={response.data} />
+          <SummaryCards data={response.data} queue={<QueueTiles queues={queues} />} />
         ) : (
-          <LoadError
-            title="Ringkasan belum bisa dimuat"
-            body="Terjadi kesalahan saat mengambil data platform. Periksa koneksi lalu coba lagi."
-          />
+          <>
+            <QueueTiles queues={queues} />
+            <LoadError
+              title="Ringkasan belum bisa dimuat"
+              body="Terjadi kesalahan saat mengambil data platform. Periksa koneksi lalu coba lagi."
+            />
+          </>
         )}
       </div>
     </PageHeader>

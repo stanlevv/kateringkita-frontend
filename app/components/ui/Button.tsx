@@ -7,7 +7,7 @@ import { cx, focusRing } from "./cx";
 const variantClasses = {
   // Oranye merek mobile; teks putih di atasnya hanya 2.8:1, jadi teks ink.
   primary: "bg-accent text-ink hover:bg-accent-pressed",
-  secondary: "border border-line-strong bg-surface text-ink hover:bg-subtle",
+  secondary: "border border-line-strong bg-surface text-ink hover:bg-subtle admin:border-line admin:shadow-xs",
   ghost: "text-ink hover:bg-subtle",
   danger: "bg-danger text-surface hover:opacity-90",
 };
@@ -48,7 +48,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-semibold transition-colors admin:text-sm admin:font-medium motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50",
         size === "lg" && "min-h-12 px-6 text-lg",
         variantClasses[variant],
         focusRing,
