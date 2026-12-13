@@ -5,7 +5,7 @@
 // Posisi di alur (ubah data): form/tombol -> server action (file ini) -> api.ts -> backend, kadang lewat services.
 
 import { errorResult, fieldErrorResult } from "@/lib/action-result";
-import { toResult, merchantFetch } from "@/services/api";
+import { AI_TIMEOUT_MS, toResult, merchantFetch } from "@/services/api";
 import { requireMerchant } from "@/services/auth.service";
 import type { ActionResult } from "@/types/api";
 import type { AssistantAnswer } from "@/types/ai-result";
@@ -23,11 +23,12 @@ export async function askAssistant(question: string): Promise<ActionResult<Assis
   const trimmedQuestion = question.trim();
   if (trimmedQuestion.length < 1 || trimmedQuestion.length > 500)
     return fieldErrorResult({ question: "Pertanyaan 1–500 karakter." }, "Pertanyaan 1–500 karakter.");
-  // 2. Kirim pertanyaan yang sudah dirapikan ke backend.
+  // 2. Kirim pertanyaan yang sudah dirapikan ke backend; jawaban AI boleh ditunggu lebih lama dari panggilan biasa.
   return toResult(
     await merchantFetch<AssistantAnswer>("/assistant", {
       method: "POST",
       body: JSON.stringify({ question: trimmedQuestion }),
+      timeoutMs: AI_TIMEOUT_MS,
     }),
   );
 }

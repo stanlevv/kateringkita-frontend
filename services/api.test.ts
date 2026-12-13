@@ -52,6 +52,28 @@ describe("merchantFetch", () => {
   });
 });
 
+describe("batas waktu", () => {
+  it("bawaan 10 detik; timeoutMs mengganti batas waktu satu panggilan", async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout");
+    reply(200, { data: {} });
+    const { merchantFetch, DEFAULT_TIMEOUT_MS, AI_TIMEOUT_MS } = await import("./api");
+    await merchantFetch("/profile");
+    expect(timeoutSpy).toHaveBeenLastCalledWith(DEFAULT_TIMEOUT_MS);
+    await merchantFetch("/assistant", { method: "POST", body: "{}", timeoutMs: AI_TIMEOUT_MS });
+    expect(timeoutSpy).toHaveBeenLastCalledWith(28_000);
+    expect(lastCall().init).not.toHaveProperty("timeoutMs");
+    timeoutSpy.mockRestore();
+  });
+  it("lewat batas waktu -> galat NETWORK, tidak melempar", async () => {
+    fetchMock.mockRejectedValue(new DOMException("timeout", "TimeoutError"));
+    const { merchantFetch } = await import("./api");
+    expect(await merchantFetch("/assistant", { timeoutMs: 5 })).toMatchObject({
+      ok: false,
+      error: { code: "NETWORK" },
+    });
+  });
+});
+
 describe("adminFetch", () => {
   it("memanggil /admin<path> dengan token sesi dan mengembalikan hasilnya (termasuk meta)", async () => {
     const meta = { page: 1, limit: 20, total: 1 };

@@ -25,6 +25,7 @@ describe("askAssistant", () => {
     expect(merchantFetch).toHaveBeenCalledWith("/assistant", {
       method: "POST",
       body: JSON.stringify({ question: "Halo" }),
+      timeoutMs: 28_000,
     });
   });
   it("kosong / terlalu panjang / bukan teks -> galat tanpa API", async () => {
